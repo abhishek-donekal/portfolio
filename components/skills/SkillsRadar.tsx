@@ -18,23 +18,23 @@ export function SkillsRadar() {
           <PolarGrid stroke="rgba(255,255,255,0.08)" />
           <PolarAngleAxis
             dataKey="subject"
-            tick={{ fill: "#a1a1aa", fontSize: 11 }}
+            tick={{ fill: "#b6b8c8", fontSize: 11 }}
             tickLine={false}
           />
           <PolarRadiusAxis
             angle={38}
             domain={[0, 100]}
-            tick={{ fill: "#52525b", fontSize: 9 }}
+            tick={{ fill: "#9497ac", fontSize: 9 }}
             tickCount={5}
             stroke="rgba(255,255,255,0.06)"
           />
           <Radar
             name="Proficiency"
             dataKey="value"
-            stroke="#a78bfa"
+            stroke="#ff7a59"
             strokeWidth={1.75}
-            fill="#8b5cf6"
-            fillOpacity={0.32}
+            fill="#ff6b4a"
+            fillOpacity={0.28}
           />
         </RadarChart>
       </ResponsiveContainer>

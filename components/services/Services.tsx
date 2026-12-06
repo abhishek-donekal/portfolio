@@ -40,10 +40,10 @@ const icons: Record<string, React.ComponentType<{ className?: string; strokeWidt
 };
 
 const categoryStyle: Record<string, { border: string; iconBg: string; iconText: string; badge: string; badgeText: string; dot: string }> = {
-  ai:       { border: "border-violet-200 hover:border-violet-300", iconBg: "bg-violet-50",  iconText: "text-violet-600", badge: "bg-violet-50  border-violet-200", badgeText: "text-violet-600", dot: "bg-violet-500" },
-  web:      { border: "border-cyan-200   hover:border-cyan-300",   iconBg: "bg-cyan-50",    iconText: "text-cyan-700",   badge: "bg-cyan-50    border-cyan-200",   badgeText: "text-cyan-700",   dot: "bg-cyan-500"   },
-  infra:    { border: "border-emerald-200 hover:border-emerald-300", iconBg: "bg-emerald-50", iconText: "text-emerald-700", badge: "bg-emerald-50 border-emerald-200", badgeText: "text-emerald-700", dot: "bg-emerald-500" },
-  business: { border: "border-amber-200  hover:border-amber-300",  iconBg: "bg-amber-50",   iconText: "text-amber-700",  badge: "bg-amber-50   border-amber-200",  badgeText: "text-amber-700",  dot: "bg-amber-500"  },
+  ai:       { border: "border-[#ff7a59]/25 hover:border-[#ff7a59]/50", iconBg: "bg-[#ff7a59]/10",  iconText: "text-[#ff8a5c]", badge: "bg-[#ff7a59]/10  border-[#ff7a59]/25", badgeText: "text-[#ff8a5c]", dot: "bg-[#ff7a59]" },
+  web:      { border: "border-teal-300/25   hover:border-teal-300/50",   iconBg: "bg-teal-400/10",    iconText: "text-teal-300",   badge: "bg-teal-400/10    border-teal-300/25",   badgeText: "text-teal-300",   dot: "bg-teal-400"   },
+  infra:    { border: "border-emerald-300/25 hover:border-emerald-300/50", iconBg: "bg-emerald-400/10", iconText: "text-emerald-300", badge: "bg-emerald-400/10 border-emerald-300/25", badgeText: "text-emerald-300", dot: "bg-emerald-400" },
+  business: { border: "border-amber-300/25  hover:border-amber-300/50",  iconBg: "bg-amber-400/10",   iconText: "text-amber-300",  badge: "bg-amber-400/10   border-amber-300/25",  badgeText: "text-amber-300",  dot: "bg-amber-400"  },
 };
 
 export function Services() {
@@ -69,14 +69,14 @@ export function Services() {
                 return (
                   <article
                     key={s.name}
-                    className={`glass-panel rounded-xl border p-5 transition-all duration-200 hover:shadow-md ${style.border}`}
+                    className={`glass-panel rounded-[18px] border p-5 transition-all duration-200 hover:shadow-glow ${style.border}`}
                   >
                     <div className="glass-inner flex flex-col gap-3">
                       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${style.border} ${style.iconBg} ${style.iconText}`}>
                         <Icon className="h-4 w-4" strokeWidth={1.6} />
                       </span>
                       <div>
-                        <h3 className="font-display text-[0.9rem] font-semibold leading-snug text-gray-900">
+                        <h3 className="text-[0.92rem] font-semibold leading-snug text-gray-900">
                           {s.name}
                         </h3>
                         <p className="mt-1.5 text-[0.8rem] leading-relaxed text-gray-500">
