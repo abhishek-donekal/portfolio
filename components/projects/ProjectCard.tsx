@@ -50,24 +50,16 @@ const linkClass = {
   live: "border-[#99f6e4] bg-[#f0fdfa] text-[#115e59] hover:bg-[#ccfbf1]",
 } as const;
 
-function completionStyle(pct: number): { bar: string; text: string } {
-  if (pct >= 90) return { bar: "from-[#0f766e] to-[#0d9488]",   text: "text-[#0f766e]" };
-  if (pct >= 80) return { bar: "from-[#0d9488] to-[#14b8a6]",   text: "text-[#0d9488]" };
-  if (pct >= 70) return { bar: "from-[#14b8a6] to-[#2dd4bf]",   text: "text-[#0d9488]" };
-  if (pct >= 60) return { bar: "from-gray-400 to-gray-300",      text: "text-gray-500"   };
-  return           { bar: "from-gray-400 to-gray-300",           text: "text-gray-500"    };
-}
-
 export function ProjectCard({ project }: { project: ProjectItem }) {
   const Icon =
     icons[project.icon as keyof typeof icons] ?? Zap;
 
   return (
-    <article className="glass-panel scan-hover group rounded-[18px] transition-shadow duration-300 hover:shadow-glow">
-      <div className="glass-inner flex h-full flex-col p-6 md:p-7">
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-gray-200 bg-gray-50 text-accent-violet transition group-hover:scale-[1.03]">
-            <Icon className="h-5 w-5" strokeWidth={1.5} />
+    <article className="glass-panel group rounded-2xl transition-shadow duration-300 hover:shadow-glow">
+      <div className="glass-inner flex h-full flex-col p-7 md:p-8">
+        <div className="mb-5 flex items-start justify-between gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
+            <Icon className="h-6 w-6" strokeWidth={1.6} />
           </div>
           {project.live ? (
             <span className="rounded-full border border-emerald-600/30 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-emerald-700">
@@ -76,10 +68,10 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           ) : null}
         </div>
 
-        <h3 className="text-lg font-semibold tracking-tight text-gray-900 transition group-hover:text-[#0f766e] md:text-xl">
+        <h3 className="text-xl font-semibold tracking-tight text-gray-900 transition group-hover:text-[#0f766e]">
           {project.name}
         </h3>
-        <p className="mt-2 flex-1 text-[0.88rem] leading-relaxed text-gray-600">
+        <p className="mt-2 flex-1 text-[0.92rem] leading-relaxed text-gray-600">
           {project.desc}
         </p>
 
@@ -94,33 +86,30 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           ))}
         </div>
 
-        {/* Completion bar */}
-        {project.completion !== undefined && (() => {
-          const { bar, text } = completionStyle(project.completion);
-          return (
-            <div className="mt-5 space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[0.6rem] uppercase tracking-widest text-gray-400">
-                  {project.status ?? "Completion"}
-                </span>
-                <span className={`font-mono text-[0.7rem] font-semibold tabular-nums ${text}`}>
-                  {project.completion}%
-                </span>
-              </div>
-              <div className="h-[3px] w-full overflow-hidden rounded-full bg-gray-200">
-                <motion.div
-                  className={`h-full rounded-full bg-gradient-to-r ${bar}`}
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${project.completion}%` }}
-                  transition={{ duration: 1.1, delay: 0.25, ease: [0.25, 1, 0.5, 1] }}
-                  viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-                />
-              </div>
+        {/* Completion bar — flat solid teal */}
+        {project.completion !== undefined && (
+          <div className="mt-5 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[0.6rem] uppercase tracking-widest text-gray-400">
+                {project.status ?? "Completion"}
+              </span>
+              <span className="font-mono text-[0.7rem] font-semibold tabular-nums text-[#0f766e]">
+                {project.completion}%
+              </span>
             </div>
-          );
-        })()}
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-gray-200">
+              <motion.div
+                className="h-full rounded-full bg-[#0f766e]"
+                initial={{ width: 0 }}
+                whileInView={{ width: `${project.completion}%` }}
+                transition={{ duration: 1.1, delay: 0.25, ease: [0.25, 1, 0.5, 1] }}
+                viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+              />
+            </div>
+          </div>
+        )}
 
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-200 pt-5">
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-gray-200 pt-5">
           {project.links.map((link) => (
             <a
               key={link.href}

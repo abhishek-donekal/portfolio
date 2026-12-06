@@ -2,22 +2,36 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { CONTACT, NAV_LINKS } from "@/lib/constants";
+import { CONTACT } from "@/lib/constants";
+
+const LINKS = [
+  { href: "#about", label: "about" },
+  { href: "#industries", label: "industries" },
+  { href: "#services", label: "services" },
+  { href: "#projects", label: "projects" },
+  { href: "#certifications", label: "certs" },
+  { href: "#hire", label: "work with me" },
+] as const;
+
+const SPY_IDS = [
+  "about",
+  "industries",
+  "services",
+  "agent-section",
+  "skills",
+  "projects",
+  "process",
+  "certifications",
+  "faq",
+  "hire",
+];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
 
   useEffect(() => {
-    const ids = [
-      "about",
-      "agent-section",
-      "skills",
-      "projects",
-      "certifications",
-      "hire",
-    ];
-    const nodes = ids
+    const nodes = SPY_IDS
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
 
@@ -73,7 +87,7 @@ export function Nav() {
           aria-label="Primary"
         >
           <ul className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4 lg:gap-5">
-            {NAV_LINKS.map((l) => (
+            {LINKS.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
