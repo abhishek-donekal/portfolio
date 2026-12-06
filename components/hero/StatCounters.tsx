@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const STRIP_COLORS = [
-  "border-t-emerald-500/65",
-  "border-t-violet-500/65",
-  "border-t-amber-500/65",
+  "border-t-emerald-400/70",
+  "border-t-[#ff6b4a]/70",
+  "border-t-amber-400/70",
 ];
 
 const LABEL_TINT = [
-  "text-emerald-600",
-  "text-violet-500",
-  "text-amber-500",
+  "text-emerald-400",
+  "text-[#ff8a5c]",
+  "text-amber-400",
 ];
 
 function StatCell({
@@ -58,9 +58,9 @@ function StatCell({
   return (
     <div
       ref={cellRef}
-      className={`flex flex-1 flex-col bg-white px-6 py-4 text-center md:px-8 ${strip} border-t-2`}
+      className={`flex flex-1 flex-col bg-[#131725] px-6 py-4 text-center md:px-8 ${strip} border-t-2`}
     >
-      <div className="font-display text-2xl font-bold tracking-tight text-gray-900 md:text-[1.6rem]">
+      <div className="text-2xl font-bold tracking-tight text-gray-900 md:text-[1.6rem]">
         {v}
         {v >= target ? "+" : ""}
       </div>
@@ -79,7 +79,7 @@ export function StatCounters({
   stats: { target: number; label: string }[];
 }) {
   return (
-    <div className="flex justify-center divide-x divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-emerald-500/[0.04] via-violet-500/[0.03] to-amber-500/[0.04] shadow-sm">
+    <div className="flex justify-center divide-x divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-[#ff6b4a]/[0.05] via-white/[0.02] to-[#2dd4bf]/[0.05] shadow-sm">
       {stats.map((s, i) => (
         <StatCell key={s.label} target={s.target} label={s.label} index={i} />
       ))}

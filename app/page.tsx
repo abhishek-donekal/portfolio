@@ -22,7 +22,7 @@ export default function Home() {
 
         <SectionShell
           id="about"
-          className="scroll-mt-[72px] px-6 py-24 md:px-10"
+          className="scroll-mt-[72px] px-6 py-28 md:px-10 lg:py-32"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="01" title="About" accent="emerald" />
@@ -35,7 +35,7 @@ export default function Home() {
 
         <SectionShell
           id="agent-section"
-          className="scroll-mt-[72px] px-6 py-24 md:px-10"
+          className="scroll-mt-[72px] px-6 py-28 md:px-10 lg:py-32"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="02" title="Agent capabilities" accent="violet" />
@@ -45,7 +45,7 @@ export default function Home() {
 
         <SectionShell
           id="skills"
-          className="scroll-mt-[72px] px-6 py-24 md:px-10"
+          className="scroll-mt-[72px] px-6 py-28 md:px-10 lg:py-32"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="03" title="Skills & tools" accent="cyan" />
@@ -56,7 +56,7 @@ export default function Home() {
 
         <SectionShell
           id="projects"
-          className="scroll-mt-[72px] px-6 py-24 md:px-10"
+          className="scroll-mt-[72px] px-6 py-28 md:px-10 lg:py-32"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="04" title="Projects" accent="amber" />
@@ -66,7 +66,7 @@ export default function Home() {
 
         <SectionShell
           id="certifications"
-          className="scroll-mt-[72px] px-6 py-24 md:px-10"
+          className="scroll-mt-[72px] px-6 py-28 md:px-10 lg:py-32"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="05" title="Certifications" accent="rose" />
@@ -76,7 +76,7 @@ export default function Home() {
 
         <SectionShell
           id="services"
-          className="scroll-mt-[72px] px-6 py-24 md:px-10"
+          className="scroll-mt-[72px] px-6 py-28 md:px-10 lg:py-32"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="06" title="Services" accent="sky" />
@@ -86,7 +86,7 @@ export default function Home() {
 
         <SectionShell
           id="hire"
-          className="scroll-mt-[72px] px-6 pb-28 pt-12 md:px-10"
+          className="scroll-mt-[72px] px-6 pb-32 pt-16 md:px-10"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle num="07" title="Work with me" accent="emerald" />

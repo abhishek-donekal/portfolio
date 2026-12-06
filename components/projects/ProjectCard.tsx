@@ -40,22 +40,22 @@ const tagClass: Record<
   ProjectItem["tags"][number]["variant"],
   string
 > = {
-  default: "border-gray-200 bg-gray-100 text-gray-600",
-  accent: "border-cyan-300/50 bg-cyan-50 text-cyan-700",
-  violet: "border-violet-300/50 bg-violet-50 text-violet-700",
+  default: "border-white/10 bg-white/[0.04] text-gray-500",
+  accent: "border-teal-300/30 bg-teal-400/10 text-teal-200",
+  violet: "border-[#ff7a59]/30 bg-[#ff7a59]/10 text-[#ffb59d]",
 };
 
 const linkClass = {
-  github: "border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-900",
-  live: "border-accent-cyan/30 bg-cyan-50 text-cyan-700 hover:bg-cyan-100",
+  github: "border-white/12 text-gray-500 hover:border-white/30 hover:text-gray-900",
+  live: "border-teal-300/30 bg-teal-400/10 text-teal-200 hover:bg-teal-400/20",
 } as const;
 
 function completionStyle(pct: number): { bar: string; text: string } {
-  if (pct >= 90) return { bar: "from-emerald-500 to-teal-400",   text: "text-emerald-600" };
-  if (pct >= 80) return { bar: "from-cyan-500 to-sky-400",       text: "text-cyan-600"    };
-  if (pct >= 70) return { bar: "from-violet-500 to-purple-400",  text: "text-violet-600"  };
-  if (pct >= 60) return { bar: "from-amber-500 to-orange-400",   text: "text-amber-600"   };
-  return           { bar: "from-gray-400 to-gray-300",           text: "text-gray-500"    };
+  if (pct >= 90) return { bar: "from-emerald-400 to-teal-300",   text: "text-emerald-400" };
+  if (pct >= 80) return { bar: "from-teal-400 to-emerald-300",  text: "text-teal-300"    };
+  if (pct >= 70) return { bar: "from-[#ff7a59] to-[#ff8a4c]",   text: "text-[#ff8a5c]"   };
+  if (pct >= 60) return { bar: "from-amber-400 to-orange-300",   text: "text-amber-400"   };
+  return           { bar: "from-gray-500 to-gray-400",           text: "text-gray-500"    };
 }
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
@@ -63,20 +63,20 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
     icons[project.icon as keyof typeof icons] ?? Zap;
 
   return (
-    <article className="glass-panel scan-hover group rounded-xl border-gray-200 transition-shadow duration-300 hover:shadow-glow">
+    <article className="glass-panel scan-hover group rounded-[18px] transition-shadow duration-300 hover:shadow-glow">
       <div className="glass-inner flex h-full flex-col p-6 md:p-7">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-gray-200 bg-gray-50 text-accent-violet transition group-hover:scale-[1.03]">
             <Icon className="h-5 w-5" strokeWidth={1.5} />
           </div>
           {project.live ? (
-            <span className="rounded-full border border-emerald-400/40 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-emerald-700">
+            <span className="rounded-full border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-emerald-300">
               Live
             </span>
           ) : null}
         </div>
 
-        <h3 className="font-display text-lg font-semibold tracking-tight text-gray-900 transition group-hover:text-gray-700 md:text-xl">
+        <h3 className="text-lg font-semibold tracking-tight text-gray-900 transition group-hover:text-[#ff8a5c] md:text-xl">
           {project.name}
         </h3>
         <p className="mt-2 flex-1 text-[0.88rem] leading-relaxed text-gray-600">
