@@ -48,7 +48,7 @@ export function AgentsGrid() {
                       key={tag}
                       className={`rounded border px-2 py-0.5 font-mono text-[0.68rem] font-medium ${
                         accent
-                          ? "border-teal-300/30 bg-teal-400/10 text-teal-200"
+                          ? "border-[#99f6e4] bg-[#f0fdfa] text-[#115e59]"
                           : "border-gray-200 bg-gray-100 text-gray-500"
                       }`}
                     >

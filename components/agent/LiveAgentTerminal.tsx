@@ -204,7 +204,7 @@ export function LiveAgentTerminal() {
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-accent-violet drop-shadow-[0_0_14px_rgba(14,165,233,0.35)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-accent-violet">
               <Bot className="h-5 w-5" strokeWidth={1.5} />
             </span>
             <div>
@@ -213,11 +213,11 @@ export function LiveAgentTerminal() {
               </p>
               <h2
                 id={titleId}
-                className="font-display text-xl font-bold text-white md:text-2xl"
+                className="font-display text-xl font-bold text-gray-900 md:text-2xl"
               >
                 RAG-style agent terminal
               </h2>
-              <p className="mt-1 max-w-xl text-[0.8rem] leading-relaxed text-zinc-500">
+              <p className="mt-1 max-w-xl text-[0.8rem] leading-relaxed text-gray-500">
                 Mimics retrieve → cite → answer. Not connected to an LLM or database.
               </p>
             </div>
@@ -226,35 +226,35 @@ export function LiveAgentTerminal() {
             type="button"
             onClick={onReset}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-[10px] border border-white/12 px-3 py-2 font-mono text-[0.72rem] font-medium text-zinc-400 transition hover:border-white/20 hover:text-zinc-200 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-gray-300 px-3 py-2 font-mono text-[0.72rem] font-medium text-gray-500 transition hover:border-gray-400 hover:text-gray-900 disabled:opacity-40"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={2} />
             Clear
           </button>
         </div>
 
-        <div className="glass-panel rounded-xl border-white/10">
-          <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-3">
-            <span className="h-2 w-2 rounded-full bg-emerald-400/90" />
-            <span className="font-mono text-[0.62rem] uppercase tracking-wider text-zinc-500">
+        <div className="glass-panel rounded-xl">
+          <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3">
+            <span className="h-2 w-2 rounded-full bg-emerald-500/90" />
+            <span className="font-mono text-[0.62rem] uppercase tracking-wider text-gray-500">
               mock retrieval-agent · no network
             </span>
           </div>
 
           <div
             ref={scrollRef}
-            className="glass-inner max-h-[min(380px,55vh)] space-y-2 overflow-y-auto overflow-x-auto p-5 font-mono text-[0.78rem] leading-relaxed text-zinc-400"
+            className="glass-inner max-h-[min(380px,55vh)] space-y-2 overflow-y-auto overflow-x-auto p-5 font-mono text-[0.78rem] leading-relaxed text-gray-600"
           >
             {lines.map((l) => (
               <div
                 key={l.id}
                 className={
-                  l.role === "user" ? "text-accent-cyan" : "text-zinc-400"
+                  l.role === "user" ? "text-accent-cyan" : "text-gray-600"
                 }
               >
                 {l.text.split("**").map((part, i) =>
                   i % 2 === 1 ? (
-                    <strong key={i} className="font-semibold text-zinc-200">
+                    <strong key={i} className="font-semibold text-gray-900">
                       {part}
                     </strong>
                   ) : (
@@ -270,7 +270,7 @@ export function LiveAgentTerminal() {
 
           <form
             onSubmit={onSubmit}
-            className="flex flex-col gap-3 border-t border-white/10 p-4 sm:flex-row sm:items-center"
+            className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:items-center"
           >
             <label className="sr-only" htmlFor="agent-input">
               Prompt
@@ -281,7 +281,7 @@ export function LiveAgentTerminal() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Try: RAG PDF chunks, Miami housing ML, or homelab Ollama…"
               disabled={busy}
-              className="min-h-[44px] flex-1 rounded-[10px] border border-white/12 bg-black/40 px-4 py-2 font-mono text-[0.82rem] text-zinc-200 placeholder:text-zinc-600 focus:border-accent-violet/40 focus:outline-none disabled:opacity-60"
+              className="min-h-[44px] flex-1 rounded-[10px] border border-gray-300 bg-white px-4 py-2 font-mono text-[0.82rem] text-gray-900 placeholder:text-gray-400 focus:border-[#0f766e] focus:outline-none disabled:opacity-60"
             />
             <button
               type="submit"

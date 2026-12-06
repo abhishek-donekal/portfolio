@@ -1,12 +1,13 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens aligned with the AiLogix site (ailogix-website):
- * ink-navy surfaces (#0b0d17 family), warm paper text, coral → amber
- * gradient accent, teal secondary. The default `gray` scale is remapped
- * to an "ink" scale so existing gray-* utilities resolve to dark-theme
- * values (gray-200 = hairline border, gray-600 = body text, gray-900 =
- * headline text).
+ * Design tokens aligned with the reference portfolio
+ * (prashanthk2209.github.io): clean light theme — white background,
+ * slate ink text, single teal accent (#0f766e), flat bordered cards.
+ * The `gray` scale is the true Tailwind slate scale, so gray-900 =
+ * headline ink, gray-600 = body text, gray-200 = hairline border,
+ * gray-50 = alternate section background. Accent token names are kept
+ * for compatibility but all resolve to the teal family.
  */
 const config: Config = {
   content: [
@@ -17,32 +18,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnight: "#0b0d17",
+        midnight: "#ffffff",
         surface: {
-          DEFAULT: "#10131f",
-          2: "#151927",
+          DEFAULT: "#ffffff",
+          2: "#f8fafc",
         },
         gray: {
-          50: "#151927",
-          100: "#1a1f31",
-          200: "#242a3e",
-          300: "#363d58",
-          400: "#9497ac",
-          500: "#a9abc0",
-          600: "#b6b8c8",
-          700: "#cfd0da",
-          800: "#e6e4db",
-          900: "#f6f3ee",
-          950: "#ffffff",
+          50: "#f8fafc",
+          100: "#f1f5f9",
+          200: "#e2e8f0",
+          300: "#cbd5e1",
+          400: "#94a3b8",
+          500: "#64748b",
+          600: "#475569",
+          700: "#334155",
+          800: "#1e293b",
+          900: "#0f172a",
+          950: "#020617",
         },
         accent: {
-          violet: "#ff7a59",
-          violetMuted: "#ff5f6d",
-          cyan: "#2dd4bf",
-          cyanMuted: "#25b3a2",
-          emerald: "#4ade80",
-          amber: "#ffb84c",
-          rose: "#fb7185",
+          violet: "#0f766e",
+          violetMuted: "#115e59",
+          cyan: "#0d9488",
+          cyanMuted: "#0f766e",
+          emerald: "#0f766e",
+          amber: "#0d9488",
+          rose: "#115e59",
         },
       },
       fontFamily: {
@@ -56,13 +57,12 @@ const config: Config = {
         display: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        glass:
-          "0 30px 80px -30px rgba(0,0,0,0.75), inset 0 1px 0 0 rgba(255,255,255,0.03)",
-        glow: "0 18px 50px -24px rgba(255,107,74,0.5)",
+        glass: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)",
+        glow: "0 10px 30px -12px rgba(15,118,110,0.28)",
       },
       backgroundImage: {
         "spectral-mesh":
-          "radial-gradient(ellipse 80% 52% at 18% -8%, rgba(255,107,74,0.13), transparent 52%), radial-gradient(ellipse 55% 48% at 82% 8%, rgba(255,184,76,0.09), transparent 50%), radial-gradient(ellipse 50% 42% at 70% 88%, rgba(45,212,191,0.09), transparent 48%), radial-gradient(ellipse 45% 40% at 8% 75%, rgba(255,95,109,0.07), transparent 46%)",
+          "radial-gradient(60% 60% at 70% 20%, rgba(20,184,166,0.10), transparent 70%)",
       },
       animation: {
         blink: "blink 1s step-end infinite",

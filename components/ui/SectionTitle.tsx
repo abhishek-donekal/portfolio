@@ -4,36 +4,12 @@ const STYLES: Record<
   SectionAccent,
   { num: string; lineFrom: string; lineVia?: string }
 > = {
-  emerald: {
-    num: "text-emerald-400",
-    lineFrom: "from-emerald-400/50",
-    lineVia: "via-teal-400/20",
-  },
-  cyan: {
-    num: "text-teal-300",
-    lineFrom: "from-teal-300/50",
-    lineVia: "via-emerald-400/15",
-  },
-  violet: {
-    num: "text-[#ff8a5c]",
-    lineFrom: "from-[#ff7a59]/50",
-    lineVia: "via-[#ffb84c]/20",
-  },
-  amber: {
-    num: "text-amber-400",
-    lineFrom: "from-amber-400/55",
-    lineVia: "via-orange-400/20",
-  },
-  rose: {
-    num: "text-rose-400",
-    lineFrom: "from-rose-400/50",
-    lineVia: "via-pink-400/15",
-  },
-  sky: {
-    num: "text-sky-400",
-    lineFrom: "from-sky-400/50",
-    lineVia: "via-indigo-400/20",
-  },
+  emerald: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
+  cyan: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
+  violet: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
+  amber: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
+  rose: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
+  sky: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
 };
 
 export function SectionTitle({
