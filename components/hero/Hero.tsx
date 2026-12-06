@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { CONTACT, SITE } from "@/lib/constants";
 import profileAvatar from "@/public/profile.png";
@@ -13,10 +13,6 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl gap-14 px-6 pb-24 pt-32 md:px-10 md:pt-36 lg:grid-cols-2 lg:items-center lg:gap-16">
         {/* Copy */}
         <div>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#0f766e]">
-            Chapter 01 · Who I am
-          </p>
-
           <p className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
             <span className="h-[2px] w-10 bg-[#0f766e]" aria-hidden />
             AI &amp; Data Engineering — Miami, FL
@@ -145,17 +141,6 @@ export function Hero() {
             </span>
           </div>
         </div>
-      </div>
-
-      {/* Journey cue — the first guided step */}
-      <div className="flex justify-center pb-10">
-        <a
-          href="#about"
-          className="inline-flex items-center gap-2 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-gray-400 transition hover:text-[#0f766e]"
-        >
-          Begin the journey
-          <ArrowDown className="h-4 w-4 animate-bounce" strokeWidth={2} />
-        </a>
       </div>
     </section>
   );
