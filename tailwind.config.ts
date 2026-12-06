@@ -49,8 +49,8 @@ const config: Config = {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: [
           "var(--font-jetbrains)",
-          "var(--font-geist-mono)",
           "ui-monospace",
+          "SFMono-Regular",
           "monospace",
         ],
         display: ["var(--font-inter)", "system-ui", "sans-serif"],
