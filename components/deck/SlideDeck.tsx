@@ -162,12 +162,52 @@ export function SlideDeck({ slides }: { slides: DeckSlide[] }) {
     }
   };
 
+  /* In-page anchor links from the original sections (e.g. the hero's
+     "Start a project" -> #hire) jump to the matching slide instead. */
+  const onAnchorClick = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest?.(
+      'a[href^="#"]',
+    ) as HTMLAnchorElement | null;
+    if (!a) return;
+    const hash = a.getAttribute("href");
+    if (!hash || hash === "#") return;
+    const id = hash.slice(1);
+    const map: Record<string, string> = {
+      hero: "welcome",
+      welcome: "welcome",
+      about: "about",
+      industries: "experience",
+      experience: "experience",
+      services: "services",
+      agents: "agents",
+      "agent-section": "agents",
+      "agent-demo": "agents",
+      projects: "projects",
+      skills: "skills",
+      certifications: "skills",
+      certs: "skills",
+      process: "process",
+      faq: "process",
+      hire: "hire",
+    };
+    const targetId = map[id];
+    if (!targetId) return;
+    const target = slides.findIndex((s) => s.id === targetId);
+    if (target >= 0) {
+      e.preventDefault();
+      manual(() => goTo(target));
+    }
+  };
+
   const slide = slides[index];
   const progressFrom = `${(index / total) * 100}%`;
   const progressTo = `${((index + 1) / total) * 100}%`;
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-white">
+    <div
+      className="flex h-[100dvh] flex-col overflow-hidden bg-white"
+      onClickCapture={onAnchorClick}
+    >
       {/* Header */}
       <header className="relative z-20 border-b border-gray-200 bg-white/95">
         <div className="flex h-14 items-center justify-between gap-4 px-4 md:px-8">

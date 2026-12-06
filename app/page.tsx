@@ -26,7 +26,7 @@ function SlideHead({
   lede?: string;
 }) {
   return (
-    <div className="mx-auto mb-10 w-full max-w-6xl">
+    <div className="mx-auto w-full max-w-6xl">
       <SectionTitle eyebrow={eyebrow} title={title} lede={lede} />
     </div>
   );
