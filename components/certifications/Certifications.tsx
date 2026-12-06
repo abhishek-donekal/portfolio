@@ -11,20 +11,7 @@ type Cert =
 function CertCard({ cert }: { cert: Cert }) {
   const compact = "compact" in cert && cert.compact;
   const logoInvert = "logoInvert" in cert && cert.logoInvert;
-  const ring =
-    cert.variant === "aws"
-      ? "border-orange-400/35 shadow-[0_0_40px_-12px_rgba(251,146,60,0.25)]"
-      : cert.variant === "gcp"
-        ? "border-sky-400/35 shadow-[0_0_40px_-12px_rgba(56,189,248,0.22)]"
-        : cert.variant === "azure"
-          ? "border-sky-300/35 shadow-[0_0_40px_-12px_rgba(125,211,252,0.22)]"
-          : cert.variant === "oracle"
-            ? "border-red-400/35 shadow-[0_0_40px_-12px_rgba(248,113,113,0.22)]"
-            : cert.variant === "databricks"
-              ? "border-amber-400/35 shadow-[0_0_40px_-12px_rgba(251,191,36,0.22)]"
-              : cert.variant === "langchain"
-                ? "border-emerald-400/35 shadow-[0_0_40px_-12px_rgba(52,211,153,0.22)]"
-                : "border-gray-200";
+  const ring = "border-gray-200";
 
   return (
     <article
@@ -36,7 +23,7 @@ function CertCard({ cert }: { cert: Cert }) {
         className={`flex gap-5 ${compact ? "flex-col sm:flex-row sm:items-center" : "flex-col sm:flex-row sm:items-start"}`}
       >
         <div
-          className={`relative shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white ${
+          className={`relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white ${
             compact ? "mx-auto h-24 w-24 sm:mx-0" : "h-28 w-28 md:h-32 md:w-32"
           }`}
         >

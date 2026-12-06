@@ -32,8 +32,8 @@ export function AboutTerminal() {
   }, [visible]);
 
   return (
-    <div className="overflow-hidden rounded-[18px] border border-white/10 bg-[#0d101c] shadow-glass">
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-3">
+    <div className="overflow-hidden rounded-[18px] border border-gray-200 bg-white shadow-glass">
+      <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-red-500/90" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
@@ -41,19 +41,19 @@ export function AboutTerminal() {
           abhishek@agent-env ~ zsh
         </span>
       </div>
-      <div className="space-y-1.5 p-5 font-mono text-[0.78rem] leading-relaxed text-zinc-300 md:text-[0.8rem] md:leading-loose">
+      <div className="space-y-1.5 p-5 font-mono text-[0.78rem] leading-relaxed text-gray-600 md:text-[0.8rem] md:leading-loose">
         {TERMINAL_LINES.slice(0, visible).map((line, i) => {
           if (line.type === "spacer") return <div key={i} className="h-3" />;
           if (line.type === "prompt")
             return (
               <div key={i}>
-                <span className="text-[#ff8a5c]">➜ </span>
-                <span className="text-emerald-400">{line.text}</span>
+                <span className="text-[#0f766e]">➜ </span>
+                <span className="font-medium text-gray-900">{line.text}</span>
               </div>
             );
           if (line.type === "comment")
             return (
-              <div key={i} className="text-zinc-500">
+              <div key={i} className="text-gray-400">
                 {line.text}
               </div>
             );
@@ -64,7 +64,7 @@ export function AboutTerminal() {
           );
         })}
         {visible >= TERMINAL_LINES.length && (
-          <span className="inline-block h-[1em] w-2 animate-blink bg-[#ff7a59] align-middle" />
+          <span className="inline-block h-[1em] w-2 animate-blink bg-[#0f766e] align-middle" />
         )}
       </div>
     </div>
@@ -94,7 +94,7 @@ export function AboutText() {
       </p>
       <p>
         Beyond enterprise work, I run a{" "}
-        <strong className="font-medium text-[#ff8a5c]">
+        <strong className="font-semibold text-[#0f766e]">
           self-hosted home server
         </strong>{" "}
         — deploying AI models, automation workflows, and multiple web apps entirely

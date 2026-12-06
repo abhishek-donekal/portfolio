@@ -40,22 +40,22 @@ const tagClass: Record<
   ProjectItem["tags"][number]["variant"],
   string
 > = {
-  default: "border-white/10 bg-white/[0.04] text-gray-500",
-  accent: "border-teal-300/30 bg-teal-400/10 text-teal-200",
-  violet: "border-[#ff7a59]/30 bg-[#ff7a59]/10 text-[#ffb59d]",
+  default: "border-gray-200 bg-gray-100 text-gray-600",
+  accent: "border-[#99f6e4] bg-[#f0fdfa] text-[#115e59]",
+  violet: "border-gray-300 bg-white text-gray-700",
 };
 
 const linkClass = {
-  github: "border-white/12 text-gray-500 hover:border-white/30 hover:text-gray-900",
-  live: "border-teal-300/30 bg-teal-400/10 text-teal-200 hover:bg-teal-400/20",
+  github: "border-gray-300 text-gray-600 hover:border-[#0f766e] hover:text-[#0f766e]",
+  live: "border-[#99f6e4] bg-[#f0fdfa] text-[#115e59] hover:bg-[#ccfbf1]",
 } as const;
 
 function completionStyle(pct: number): { bar: string; text: string } {
-  if (pct >= 90) return { bar: "from-emerald-400 to-teal-300",   text: "text-emerald-400" };
-  if (pct >= 80) return { bar: "from-teal-400 to-emerald-300",  text: "text-teal-300"    };
-  if (pct >= 70) return { bar: "from-[#ff7a59] to-[#ff8a4c]",   text: "text-[#ff8a5c]"   };
-  if (pct >= 60) return { bar: "from-amber-400 to-orange-300",   text: "text-amber-400"   };
-  return           { bar: "from-gray-500 to-gray-400",           text: "text-gray-500"    };
+  if (pct >= 90) return { bar: "from-[#0f766e] to-[#0d9488]",   text: "text-[#0f766e]" };
+  if (pct >= 80) return { bar: "from-[#0d9488] to-[#14b8a6]",   text: "text-[#0d9488]" };
+  if (pct >= 70) return { bar: "from-[#14b8a6] to-[#2dd4bf]",   text: "text-[#0d9488]" };
+  if (pct >= 60) return { bar: "from-gray-400 to-gray-300",      text: "text-gray-500"   };
+  return           { bar: "from-gray-400 to-gray-300",           text: "text-gray-500"    };
 }
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
@@ -70,13 +70,13 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
             <Icon className="h-5 w-5" strokeWidth={1.5} />
           </div>
           {project.live ? (
-            <span className="rounded-full border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-emerald-300">
+            <span className="rounded-full border border-emerald-600/30 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-emerald-700">
               Live
             </span>
           ) : null}
         </div>
 
-        <h3 className="text-lg font-semibold tracking-tight text-gray-900 transition group-hover:text-[#ff8a5c] md:text-xl">
+        <h3 className="text-lg font-semibold tracking-tight text-gray-900 transition group-hover:text-[#0f766e] md:text-xl">
           {project.name}
         </h3>
         <p className="mt-2 flex-1 text-[0.88rem] leading-relaxed text-gray-600">

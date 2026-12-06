@@ -19,12 +19,9 @@ const SOCIAL_RING: Record<
   "github" | "linkedin" | "email",
   string
 > = {
-  github:
-    "hover:border-emerald-400/55 hover:text-emerald-300 hover:shadow-emerald-500/15",
-  linkedin:
-    "hover:border-teal-300/55 hover:text-teal-200 hover:shadow-teal-400/15",
-  email:
-    "hover:border-amber-400/55 hover:text-amber-300 hover:shadow-amber-500/15",
+  github: "hover:border-[#0f766e]/50 hover:text-[#0f766e]",
+  linkedin: "hover:border-[#0f766e]/50 hover:text-[#0f766e]",
+  email: "hover:border-[#0f766e]/50 hover:text-[#0f766e]",
 };
 
 function SocialChip({
@@ -44,7 +41,7 @@ function SocialChip({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-gray-500 shadow-sm transition hover:shadow-md ${SOCIAL_RING[network]}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-sm transition hover:shadow-md ${SOCIAL_RING[network]}`}
     >
       {children}
     </a>
@@ -64,15 +61,15 @@ export function Hero() {
       <HeroTechBg />
 
       <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-transparent to-[#0b0d17]/80"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-transparent to-white/70"
         aria-hidden
       />
 
       <div className="relative z-[10] mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
         {/* Left column */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <span className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] shadow-sm backdrop-blur-sm md:text-[0.72rem]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#ff5f6d] to-[#ffc371]" aria-hidden />
+          <span className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] shadow-sm md:text-[0.72rem]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f766e]" aria-hidden />
             <span className="grad-text font-semibold">{HERO_ROLE_BADGE}</span>
           </span>
 
@@ -85,7 +82,7 @@ export function Hero() {
               {rest ? (
                 <>
                   <br />
-                  <span className="bg-gradient-to-r from-[#2dd4bf] via-[#4ade80] to-[#a3e635] bg-clip-text text-transparent">
+                  <span className="text-gray-900">
                     {rest}
                   </span>
                 </>
@@ -101,21 +98,21 @@ export function Hero() {
             {HERO_INTRO}
           </p>
 
-          <div className="mt-4 min-h-[1.5rem] bg-gradient-to-r from-[#ff8a4c] via-[#ffc371] to-[#2dd4bf] bg-clip-text font-mono text-[0.8rem] font-medium text-transparent md:text-[0.85rem]">
+          <div className="mt-4 min-h-[1.5rem] font-mono text-[0.8rem] font-medium text-[#0f766e] md:text-[0.85rem]">
             <Typewriter />
           </div>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <MagneticButton
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff5f6d] via-[#ff8a4c] to-[#ffc371] px-7 py-3 text-sm font-semibold text-[#1a0b06] shadow-[0_14px_36px_-12px_rgba(255,107,74,0.65)] transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-[0.625rem] bg-[#0f766e] px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#115e59]"
             >
               View projects
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </MagneticButton>
             <MagneticButton
               href="#hire"
-              className="rounded-full border border-gray-300 bg-transparent px-7 py-3 text-sm font-semibold text-gray-700 transition hover:border-[#ff7a59]/60 hover:bg-white/5 hover:text-gray-900"
+              className="rounded-[0.625rem] border border-gray-300 bg-white px-7 py-3 text-sm font-semibold text-gray-900 transition hover:border-[#0f766e] hover:text-[#0f766e]"
             >
               Contact me
             </MagneticButton>
@@ -142,7 +139,7 @@ export function Hero() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#2dd4bf] underline decoration-[#ff7a59]/40 underline-offset-4 transition hover:text-[#ffc371] hover:decoration-[#ffc371]/60"
+              className="text-[#0f766e] underline decoration-[#99f6e4] underline-offset-4 transition hover:text-[#115e59] hover:decoration-[#0f766e]/60"
             >
               Download résumé (PDF)
             </a>

@@ -40,10 +40,10 @@ const icons: Record<string, React.ComponentType<{ className?: string; strokeWidt
 };
 
 const categoryStyle: Record<string, { border: string; iconBg: string; iconText: string; badge: string; badgeText: string; dot: string }> = {
-  ai:       { border: "border-[#ff7a59]/25 hover:border-[#ff7a59]/50", iconBg: "bg-[#ff7a59]/10",  iconText: "text-[#ff8a5c]", badge: "bg-[#ff7a59]/10  border-[#ff7a59]/25", badgeText: "text-[#ff8a5c]", dot: "bg-[#ff7a59]" },
-  web:      { border: "border-teal-300/25   hover:border-teal-300/50",   iconBg: "bg-teal-400/10",    iconText: "text-teal-300",   badge: "bg-teal-400/10    border-teal-300/25",   badgeText: "text-teal-300",   dot: "bg-teal-400"   },
-  infra:    { border: "border-emerald-300/25 hover:border-emerald-300/50", iconBg: "bg-emerald-400/10", iconText: "text-emerald-300", badge: "bg-emerald-400/10 border-emerald-300/25", badgeText: "text-emerald-300", dot: "bg-emerald-400" },
-  business: { border: "border-amber-300/25  hover:border-amber-300/50",  iconBg: "bg-amber-400/10",   iconText: "text-amber-300",  badge: "bg-amber-400/10   border-amber-300/25",  badgeText: "text-amber-300",  dot: "bg-amber-400"  },
+  ai:       { border: "border-gray-200 hover:border-[#0f766e]/50", iconBg: "bg-[#f0fdfa]", iconText: "text-[#0f766e]", badge: "bg-[#f0fdfa] border-[#99f6e4]", badgeText: "text-[#115e59]", dot: "bg-[#0f766e]" },
+  web:      { border: "border-gray-200 hover:border-[#0f766e]/50", iconBg: "bg-[#f0fdfa]", iconText: "text-[#0f766e]", badge: "bg-[#f0fdfa] border-[#99f6e4]", badgeText: "text-[#115e59]", dot: "bg-[#0f766e]" },
+  infra:    { border: "border-gray-200 hover:border-[#0f766e]/50", iconBg: "bg-[#f0fdfa]", iconText: "text-[#0f766e]", badge: "bg-[#f0fdfa] border-[#99f6e4]", badgeText: "text-[#115e59]", dot: "bg-[#0f766e]" },
+  business: { border: "border-gray-200 hover:border-[#0f766e]/50", iconBg: "bg-[#f0fdfa]", iconText: "text-[#0f766e]", badge: "bg-[#f0fdfa] border-[#99f6e4]", badgeText: "text-[#115e59]", dot: "bg-[#0f766e]" },
 };
 
 export function Services() {
