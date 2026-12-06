@@ -6,8 +6,8 @@ export function Footer() {
     <footer className="border-t border-gray-200 bg-gray-50 px-6 py-14 md:px-10">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
         <div>
-          <p className="font-display text-lg font-semibold text-gray-900">
-            {SITE.name}
+          <p className="text-lg font-semibold text-gray-900">
+            <span className="grad-text">{SITE.name}</span>
           </p>
           <p className="mt-1 max-w-sm text-[0.88rem] text-gray-500">
             {SITE.bio}
@@ -61,7 +61,7 @@ export function Footer() {
       </div>
 
       <p className="mx-auto mt-10 max-w-5xl text-center font-mono text-[0.68rem] uppercase tracking-wider text-gray-400">
-        © {new Date().getFullYear()} {SITE.name}. Built with Next.js & Tailwind.
+        © {new Date().getFullYear()} {SITE.name} · Miami, FL. Built with Next.js & Tailwind.
       </p>
     </footer>
   );

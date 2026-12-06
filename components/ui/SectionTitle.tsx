@@ -5,34 +5,34 @@ const STYLES: Record<
   { num: string; lineFrom: string; lineVia?: string }
 > = {
   emerald: {
-    num: "text-emerald-500",
-    lineFrom: "from-emerald-500/50",
-    lineVia: "via-cyan-500/20",
+    num: "text-emerald-400",
+    lineFrom: "from-emerald-400/50",
+    lineVia: "via-teal-400/20",
   },
   cyan: {
-    num: "text-cyan-600",
-    lineFrom: "from-cyan-500/50",
-    lineVia: "via-blue-500/15",
+    num: "text-teal-300",
+    lineFrom: "from-teal-300/50",
+    lineVia: "via-emerald-400/15",
   },
   violet: {
-    num: "text-violet-500",
-    lineFrom: "from-violet-500/50",
-    lineVia: "via-fuchsia-500/20",
+    num: "text-[#ff8a5c]",
+    lineFrom: "from-[#ff7a59]/50",
+    lineVia: "via-[#ffb84c]/20",
   },
   amber: {
-    num: "text-amber-500",
-    lineFrom: "from-amber-500/55",
-    lineVia: "via-orange-500/20",
+    num: "text-amber-400",
+    lineFrom: "from-amber-400/55",
+    lineVia: "via-orange-400/20",
   },
   rose: {
-    num: "text-rose-500",
-    lineFrom: "from-rose-500/50",
-    lineVia: "via-pink-500/15",
+    num: "text-rose-400",
+    lineFrom: "from-rose-400/50",
+    lineVia: "via-pink-400/15",
   },
   sky: {
-    num: "text-sky-500",
-    lineFrom: "from-sky-500/50",
-    lineVia: "via-indigo-500/20",
+    num: "text-sky-400",
+    lineFrom: "from-sky-400/50",
+    lineVia: "via-indigo-400/20",
   },
 };
 
@@ -47,13 +47,13 @@ export function SectionTitle({
 }) {
   const s = STYLES[accent];
   return (
-    <div className="mb-9 flex items-center gap-4">
+    <div className="mb-12 flex items-center gap-4">
       <span
-        className={`font-mono text-[0.72rem] font-semibold uppercase tracking-[0.15em] ${s.num}`}
+        className={`font-mono text-[0.72rem] font-semibold uppercase tracking-[0.16em] ${s.num}`}
       >
         {num}
       </span>
-      <h2 className="font-display text-xl font-bold uppercase tracking-tight text-gray-900 md:text-[clamp(1.35rem,2.8vw,1.85rem)]">
+      <h2 className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.02em] text-gray-900">
         {title}
       </h2>
       <div
