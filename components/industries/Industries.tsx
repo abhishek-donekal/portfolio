@@ -47,21 +47,21 @@ const INDUSTRIES = [
 
 export function Industries() {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
       {INDUSTRIES.map((ind) => {
         const Icon = ind.icon;
         return (
           <article
             key={ind.title}
-            className="rounded-2xl border border-gray-200 bg-white p-7 shadow-glass transition hover:border-[#0f766e]/40"
+            className="rounded-2xl border border-gray-200 bg-white p-4 shadow-glass transition hover:border-[#0f766e]/40 md:p-5"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
-              <Icon className="h-6 w-6" strokeWidth={1.6} />
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
+              <Icon className="h-5 w-5" strokeWidth={1.6} />
             </span>
-            <h3 className="mt-5 text-[1.05rem] font-semibold text-gray-900">
+            <h3 className="mt-3 text-[0.95rem] font-semibold text-gray-900 md:text-[1.02rem]">
               {ind.title}
             </h3>
-            <p className="mt-2 text-[0.9rem] leading-relaxed text-gray-600">
+            <p className="mt-1.5 hidden text-[0.85rem] leading-relaxed text-gray-600 sm:block">
               {ind.desc}
             </p>
           </article>

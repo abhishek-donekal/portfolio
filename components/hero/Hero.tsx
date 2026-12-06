@@ -10,7 +10,7 @@ const HERO_IMAGE =
 export function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden bg-white">
-      <div className="mx-auto grid max-w-6xl gap-14 px-6 pb-24 pt-32 md:px-10 md:pt-36 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-8 px-1 pb-12 pt-1 md:gap-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pb-14">
         {/* Copy */}
         <div>
           <p className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
@@ -18,18 +18,18 @@ export function Hero() {
             AI &amp; Data Engineering — Miami, FL
           </p>
 
-          <h1 className="mt-6 text-[clamp(2.5rem,5.6vw,4.2rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-gray-900">
+          <h1 className="mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-gray-900">
             AI agents and data platforms, built to{" "}
             <span className="text-[#0f766e]">production standard.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-gray-600 md:text-lg">
+          <p className="mt-4 max-w-xl text-[1rem] leading-relaxed text-gray-600 md:text-[1.08rem]">
             I help companies design, build, and ship intelligent systems —
             AI agents, generative AI, and cloud data pipelines that operate
             reliably at enterprise scale.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <MagneticButton
               href="#hire"
               className="inline-flex items-center gap-2 rounded-[0.625rem] bg-[#0f766e] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#115e59]"
@@ -45,7 +45,7 @@ export function Hero() {
             </MagneticButton>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={CONTACT.github}
               target="_blank"
@@ -83,7 +83,7 @@ export function Hero() {
             </a>
           </div>
 
-          <p className="mt-10 border-t border-gray-200 pt-6 text-[0.85rem] leading-relaxed text-gray-500">
+          <p className="mt-6 border-t border-gray-200 pt-4 text-[0.85rem] leading-relaxed text-gray-500">
             Currently at{" "}
             <span className="font-semibold text-gray-700">
               Carnival Cruise Line
@@ -96,8 +96,29 @@ export function Hero() {
           </p>
         </div>
 
+        {/* Profile strip (small screens — the visual column is hidden) */}
+        <div className="flex items-center gap-3 md:hidden">
+          <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-gray-200">
+            <Image
+              src={profileAvatar}
+              alt={`${SITE.name} — AI Agents Implementation Engineer`}
+              fill
+              sizes="44px"
+              className="object-cover object-center"
+            />
+          </span>
+          <span>
+            <span className="block text-[0.92rem] font-bold leading-tight text-gray-900">
+              {SITE.name}
+            </span>
+            <span className="mt-0.5 flex items-center gap-1.5 text-[0.74rem] leading-tight text-gray-500">
+              AI Agents Implementation Engineer · Miami, FL
+            </span>
+          </span>
+        </div>
+
         {/* Visual */}
-        <div className="relative mb-12 lg:mb-8">
+        <div className="relative mb-10 hidden md:block lg:mb-8">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 shadow-glass">
             <Image
               src={HERO_IMAGE}

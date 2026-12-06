@@ -3,8 +3,8 @@ import { CONTACT, SITE } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="border-t border-gray-200 bg-gray-50 px-6 py-14 md:px-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
+    <footer className="border-t border-gray-200 bg-gray-50 px-6 py-6 md:px-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:justify-between md:text-left">
         <div>
           <p className="text-lg font-semibold text-gray-900">
             <span className="grad-text">{SITE.name}</span>
@@ -45,7 +45,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-2 border-t border-gray-100 pt-10 text-center">
+      <div className="mx-auto mt-5 flex max-w-6xl flex-col items-center gap-2 border-t border-gray-100 pt-5 text-center">
         <p className="text-[0.78rem] text-gray-500">
           Custom AI &amp; agent services — overview poster
         </p>
@@ -60,7 +60,7 @@ export function Footer() {
         </a>
       </div>
 
-      <p className="mx-auto mt-10 max-w-6xl text-center font-mono text-[0.68rem] uppercase tracking-wider text-gray-400">
+      <p className="mx-auto mt-5 max-w-6xl text-center font-mono text-[0.68rem] uppercase tracking-wider text-gray-400">
         © {new Date().getFullYear()} {SITE.name} · Miami, FL. Built with Next.js & Tailwind.
       </p>
     </footer>

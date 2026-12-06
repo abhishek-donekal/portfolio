@@ -6,8 +6,16 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  height: 100%;
+}
+
 body {
   @apply bg-white antialiased text-gray-600;
+  /* The site is a slide deck: the page itself never scrolls. */
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 ::selection {
@@ -43,20 +51,17 @@ body {
 
 /* ---------- Slide deck (trailer-style presentation) ---------- */
 
-/* Slim scrollbar inside a slide, so long slides still read as slides */
-.deck-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #99f6e4 transparent;
+/* On short desktop viewports, scale slide content down slightly so every
+   slide still fits one screen — the deck never scrolls. */
+@media (max-height: 820px) and (min-width: 1024px) {
+  .deck-scale {
+    zoom: 0.93;
+  }
 }
-.deck-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.deck-scroll::-webkit-scrollbar-thumb {
-  background: #99f6e4;
-  border-radius: 999px;
-}
-.deck-scroll::-webkit-scrollbar-track {
-  background: transparent;
+@media (max-height: 730px) and (min-width: 1024px) {
+  .deck-scale {
+    zoom: 0.86;
+  }
 }
 
 /* Blocks inside the active slide rise in, staggered like a presentation */

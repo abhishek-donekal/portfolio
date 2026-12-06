@@ -1,21 +1,25 @@
 import { Hero } from "@/components/hero/Hero";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { AboutText, AboutVisual } from "@/components/about/AboutTerminal";
 import { Industries } from "@/components/industries/Industries";
-import { Services } from "@/components/services/Services";
+import { ServicesCompact } from "@/components/services/Services";
 import { StatsBand } from "@/components/stats/StatsBand";
 import { AgentsGrid } from "@/components/agents/AgentsGrid";
 import { SkillsRadarDynamic } from "@/components/skills/SkillsRadarDynamic";
 import { ToolsStrip } from "@/components/skills/SkillsRadar";
-import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
+import { ProjectsFeatured } from "@/components/projects/ProjectsGrid";
 import { Process } from "@/components/process/Process";
-import { Certifications } from "@/components/certifications/Certifications";
+import { CertificationsCompact } from "@/components/certifications/Certifications";
 import { Faq } from "@/components/faq/Faq";
 import { Hire } from "@/components/hire/Hire";
 import { LiveAgentTerminal } from "@/components/agent/LiveAgentTerminal";
 import { Footer } from "@/components/footer/Footer";
 import { SlideDeck, type DeckSlide } from "@/components/deck/SlideDeck";
 
+/**
+ * Compact slide heading — sized so every slide fits exactly one viewport.
+ * The lede shows on md+ screens only; on small screens the heading alone
+ * introduces the slide.
+ */
 function SlideHead({
   eyebrow,
   title,
@@ -26,8 +30,19 @@ function SlideHead({
   lede?: string;
 }) {
   return (
-    <div className="mx-auto w-full max-w-6xl">
-      <SectionTitle eyebrow={eyebrow} title={title} lede={lede} />
+    <div className="mb-5 md:mb-6">
+      <p className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
+        <span className="h-[2px] w-8 bg-[#0f766e]" aria-hidden />
+        {eyebrow}
+      </p>
+      <h2 className="mt-2.5 text-[clamp(1.45rem,3vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.02em] text-gray-900">
+        {title}
+      </h2>
+      {lede ? (
+        <p className="mt-2 hidden max-w-3xl text-[0.95rem] leading-relaxed text-gray-600 md:block">
+          {lede}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -49,7 +64,7 @@ export default function Home() {
             title="Engineering that holds up in production"
             lede="Applied machine learning, AI agents, and full-stack engineering — delivered for enterprise teams and shipped products alike."
           />
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
             <AboutVisual />
             <AboutText />
           </div>
@@ -69,7 +84,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-6xl">
             <Industries />
           </div>
-          <div className="mx-auto mt-10 w-full max-w-6xl overflow-hidden rounded-2xl border border-gray-200">
+          <div className="mx-auto mt-5 w-full max-w-6xl overflow-hidden rounded-2xl border border-gray-200">
             <StatsBand />
           </div>
         </div>
@@ -85,7 +100,7 @@ export default function Home() {
             title="Comprehensive services, end to end"
             lede="An effective combination of domain knowledge, efficient process, and deep technology expertise — from the first AI agent to full cloud infrastructure."
           />
-          <Services />
+          <ServicesCompact />
         </div>
       ),
     },
@@ -114,7 +129,7 @@ export default function Home() {
             title="Projects delivered, products live"
             lede="Real systems in production — AI products, data studies, and web platforms, most of them live and linked below."
           />
-          <ProjectsGrid />
+          <ProjectsFeatured />
         </div>
       ),
     },
@@ -128,15 +143,24 @@ export default function Home() {
             title="A proven technical toolkit"
             lede="The platforms and tools behind the work — measured by what has shipped, not by what's trending."
           />
-          <SkillsRadarDynamic />
-          <ToolsStrip />
-          <div className="mt-14">
-            <SlideHead
-              eyebrow="Certifications"
-              title="Certified across the major clouds"
-              lede="Active certifications from AWS, Google Cloud, Microsoft, Oracle, and Databricks — verifiable on Credly."
-            />
-            <Certifications />
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
+            <div>
+              <div className="hidden md:block">
+                <SkillsRadarDynamic />
+              </div>
+              <ToolsStrip />
+            </div>
+            <div>
+              <p className="mb-3 flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
+                <span className="h-[2px] w-8 bg-[#0f766e]" aria-hidden />
+                Certifications
+              </p>
+              <CertificationsCompact />
+              <p className="mt-3 hidden text-[0.82rem] leading-relaxed text-gray-500 md:block">
+                Active certifications from AWS, Google Cloud, Microsoft,
+                Oracle, and Databricks — verifiable on Credly.
+              </p>
+            </div>
           </div>
         </div>
       ),
@@ -152,7 +176,7 @@ export default function Home() {
             lede="Every engagement follows the same four-step process, so you always know what happens next."
           />
           <Process />
-          <div className="mt-16">
+          <div className="mt-6 md:mt-8">
             <SlideHead
               eyebrow="FAQ"
               title="How can I help you?"
@@ -172,7 +196,7 @@ export default function Home() {
             <SlideHead eyebrow="Work with me" title="Let's build something great together" />
             <Hire />
           </div>
-          <div className="mt-12">
+          <div className="mt-5">
             <Footer />
           </div>
         </div>

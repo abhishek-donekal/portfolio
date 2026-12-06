@@ -48,10 +48,10 @@ function FaqItem({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+        className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left"
       >
-        <span className="text-[0.98rem] font-semibold text-gray-900">{q}</span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f0fdfa] text-[#0f766e]">
+        <span className="text-[0.93rem] font-semibold text-gray-900">{q}</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f0fdfa] text-[#0f766e]">
           {open ? (
             <Minus className="h-4 w-4" strokeWidth={2} />
           ) : (
@@ -60,7 +60,7 @@ function FaqItem({
         </span>
       </button>
       {open ? (
-        <p className="px-6 pb-6 text-[0.92rem] leading-relaxed text-gray-600">
+        <p className="px-5 pb-4 text-[0.87rem] leading-relaxed text-gray-600">
           {a}
         </p>
       ) : null}
@@ -72,8 +72,8 @@ export function Faq() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-      <div className="relative min-h-[280px] overflow-hidden rounded-2xl border border-gray-200 shadow-glass">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+      <div className="relative hidden min-h-[280px] overflow-hidden rounded-2xl border border-gray-200 shadow-glass lg:block">
         <Image
           src={FAQ_IMAGE}
           alt="A working session reviewing plans and results"
@@ -82,7 +82,7 @@ export function Faq() {
           className="object-cover"
         />
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         {FAQS.map((f, i) => (
           <FaqItem
             key={f.q}

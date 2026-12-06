@@ -44,7 +44,6 @@ export function SlideDeck({ slides }: { slides: DeckSlide[] }) {
   const [[index, direction], setState] = useState<[number, number]>([0, 0]);
   const reduce = useReducedMotion();
   const [playing, setPlaying] = useState(false);
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
   const wheelLock = useRef(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -129,24 +128,21 @@ export function SlideDeck({ slides }: { slides: DeckSlide[] }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [step, goTo, manual, total]);
 
-  /* Wheel: change slide only once the slide's own content is fully scrolled. */
+  /* Wheel: there is no scrolling anywhere in the deck — a wheel gesture
+     changes the slide directly, debounced so one gesture = one slide. */
   const onWheel = (e: React.WheelEvent) => {
     const now = Date.now();
     if (now < wheelLock.current) return;
-    const el = scrollerRef.current;
-    if (!el) return;
-    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
-    const atTop = el.scrollTop <= 4;
-    if (e.deltaY > 24 && atBottom && index < total - 1) {
+    if (e.deltaY > 24 && index < total - 1) {
       wheelLock.current = now + 1100;
       manual(() => step(1));
-    } else if (e.deltaY < -24 && atTop && index > 0) {
+    } else if (e.deltaY < -24 && index > 0) {
       wheelLock.current = now + 1100;
       manual(() => step(-1));
     }
   };
 
-  /* Touch: horizontal swipe advances; vertical scroll stays inside the slide. */
+  /* Touch: a swipe in any direction changes the slide — nothing scrolls. */
   const onTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
     touchStart.current = { x: t.clientX, y: t.clientY };
@@ -159,6 +155,8 @@ export function SlideDeck({ slides }: { slides: DeckSlide[] }) {
     touchStart.current = null;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       manual(() => step(dx < 0 ? 1 : -1));
+    } else if (Math.abs(dy) > 64 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+      manual(() => step(dy < 0 ? 1 : -1));
     }
   };
 
@@ -277,7 +275,7 @@ export function SlideDeck({ slides }: { slides: DeckSlide[] }) {
         </div>
       </header>
 
-      {/* Stage */}
+      {/* Stage — exactly one viewport tall, overflow hidden, no scroller */}
       <main
         className="relative flex-1 overflow-hidden"
         onWheel={onWheel}
@@ -292,18 +290,13 @@ export function SlideDeck({ slides }: { slides: DeckSlide[] }) {
             initial="enter"
             animate="center"
             exit="exit"
-            className="absolute inset-0"
+            className="absolute inset-0 overflow-hidden"
             role="group"
             aria-roledescription="slide"
             aria-label={slide.label}
           >
-            <div
-              ref={scrollerRef}
-              className="deck-scroll h-full overflow-y-auto overscroll-contain"
-            >
-              <div className="deck-slide-active mx-auto flex min-h-full w-full max-w-7xl flex-col justify-center px-4 py-8 md:px-8 md:py-10">
-                <div className="deck-stagger">{slide.content}</div>
-              </div>
+            <div className="deck-slide-active mx-auto flex h-full w-full max-w-7xl flex-col justify-center overflow-hidden px-4 py-3 md:px-8 md:py-5">
+              <div className="deck-stagger deck-scale">{slide.content}</div>
             </div>
           </motion.div>
         </AnimatePresence>

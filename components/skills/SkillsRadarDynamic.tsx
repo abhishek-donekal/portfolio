@@ -15,7 +15,7 @@ export const SkillsRadarDynamic = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="glass-panel mx-auto flex h-[min(380px,52vw)] w-full max-w-xl items-center justify-center p-4 md:h-[400px]"
+        className="glass-panel mx-auto flex h-[240px] w-full max-w-md items-center justify-center p-3 md:h-[290px]"
         aria-hidden
       >
         <span className="font-mono text-[0.7rem] text-gray-500">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { PROJECTS } from "@/lib/constants";
+import { CONTACT, PROJECTS } from "@/lib/constants";
 import { ProjectCard } from "./ProjectCard";
 
 export function ProjectsGrid() {
@@ -47,5 +47,40 @@ export function ProjectsGrid() {
         </motion.div>
       ))}
     </motion.div>
+  );
+}
+
+/**
+ * Deck version of the projects slide: a featured subset (the first six
+ * projects in the data) as compact cards, plus a truthful summary line.
+ * The full grid above stays available for non-deck use.
+ */
+export function ProjectsFeatured() {
+  const featured = PROJECTS.slice(0, 6);
+  const liveCount = PROJECTS.filter((p) => p.live).length;
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+        {featured.map((p) => (
+          <ProjectCard key={p.name} project={p} compact />
+        ))}
+      </div>
+      <p className="mt-4 text-center text-[0.82rem] leading-relaxed text-gray-500 md:mt-5">
+        Highlights from{" "}
+        <strong className="font-semibold text-gray-700">
+          {PROJECTS.length} projects delivered
+        </strong>{" "}
+        — {liveCount} live in production.{" "}
+        <a
+          href={CONTACT.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#0f766e] underline decoration-[#99f6e4] underline-offset-4 transition hover:text-[#115e59]"
+        >
+          More on GitHub
+        </a>
+      </p>
+    </div>
   );
 }
