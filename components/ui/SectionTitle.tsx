@@ -1,40 +1,26 @@
-import type { SectionAccent } from "@/lib/section-accents";
-
-const STYLES: Record<
-  SectionAccent,
-  { num: string; lineFrom: string; lineVia?: string }
-> = {
-  emerald: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
-  cyan: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
-  violet: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
-  amber: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
-  rose: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
-  sky: { num: "text-[#0f766e]", lineFrom: "from-[#0f766e]/40", lineVia: "via-[#0f766e]/10" },
-};
-
 export function SectionTitle({
-  num,
+  eyebrow,
   title,
-  accent = "emerald",
+  lede,
 }: {
-  num: string;
+  eyebrow: string;
   title: string;
-  accent?: SectionAccent;
+  lede?: string;
 }) {
-  const s = STYLES[accent];
   return (
-    <div className="mb-12 flex items-center gap-4">
-      <span
-        className={`font-mono text-[0.72rem] font-semibold uppercase tracking-[0.16em] ${s.num}`}
-      >
-        {num}
-      </span>
-      <h2 className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.02em] text-gray-900">
+    <div className="mb-12 max-w-3xl md:mb-14">
+      <p className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
+        <span className="h-[2px] w-10 bg-[#0f766e]" aria-hidden />
+        {eyebrow}
+      </p>
+      <h2 className="mt-4 text-[clamp(1.9rem,4vw,2.9rem)] font-bold leading-[1.12] tracking-[-0.02em] text-gray-900">
         {title}
       </h2>
-      <div
-        className={`h-px min-w-[2rem] flex-1 bg-gradient-to-r ${s.lineFrom} ${s.lineVia ?? ""} to-transparent`}
-      />
+      {lede ? (
+        <p className="mt-4 text-[1.05rem] leading-relaxed text-gray-600 md:text-lg">
+          {lede}
+        </p>
+      ) : null}
     </div>
   );
 }

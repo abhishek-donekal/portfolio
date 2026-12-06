@@ -2,21 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --hero-vignette: rgba(255, 255, 255, 0.85);
-}
-
 html {
   scroll-behavior: smooth;
-}
-
-html.custom-cursor {
-  cursor: none;
-}
-
-html.custom-cursor a,
-html.custom-cursor button {
-  cursor: none;
 }
 
 body {
@@ -33,12 +20,12 @@ body {
 }
 
 @layer utilities {
-  /* Reference-style accent text: solid teal, no gradient */
+  /* Solid teal accent text — flat, no gradients */
   .grad-text {
     color: #0f766e;
   }
 
-  /* Reference-style card: white, 1px slate border, whisper shadow */
+  /* Flat card: white, 1px slate border, whisper shadow */
   .glass-panel {
     @apply relative overflow-hidden rounded-2xl shadow-glass;
     background: #ffffff;
@@ -51,18 +38,6 @@ body {
 
   .scan-hover {
     @apply relative overflow-hidden;
-  }
-
-  /**
-   * Hero: white with one subtle teal glow, like the reference site.
-   */
-  .hero-backdrop {
-    background-color: #ffffff;
-    background-image: radial-gradient(
-      60% 60% at 70% 20%,
-      rgba(20, 184, 166, 0.13),
-      transparent 70%
-    );
   }
 }
 
