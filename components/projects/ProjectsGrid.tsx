@@ -9,7 +9,7 @@ export function ProjectsGrid() {
 
   if (reduce) {
     return (
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {PROJECTS.map((p) => (
           <ProjectCard key={p.name} project={p} />
         ))}
@@ -19,7 +19,7 @@ export function ProjectsGrid() {
 
   return (
     <motion.div
-      className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-8% 0px" }}
@@ -33,6 +33,7 @@ export function ProjectsGrid() {
       {PROJECTS.map((p) => (
         <motion.div
           key={p.name}
+          className="h-full"
           variants={{
             hidden: { opacity: 0, y: 22 },
             show: {

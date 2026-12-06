@@ -55,45 +55,45 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
     icons[project.icon as keyof typeof icons] ?? Zap;
 
   return (
-    <article className="glass-panel group rounded-2xl transition-shadow duration-300 hover:shadow-glow">
-      <div className="glass-inner flex h-full flex-col p-7 md:p-8">
-        <div className="mb-5 flex items-start justify-between gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
-            <Icon className="h-6 w-6" strokeWidth={1.6} />
+    <article className="glass-panel group h-full rounded-2xl transition-shadow duration-300 hover:shadow-glow">
+      <div className="glass-inner flex h-full flex-col p-5">
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f0fdfa] text-[#0f766e]">
+            <Icon className="h-5 w-5" strokeWidth={1.6} />
           </div>
           {project.live ? (
-            <span className="rounded-full border border-emerald-600/30 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-emerald-700">
+            <span className="rounded-full border border-emerald-600/30 bg-emerald-50 px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-wider text-emerald-700">
               Live
             </span>
           ) : null}
         </div>
 
-        <h3 className="text-xl font-semibold tracking-tight text-gray-900 transition group-hover:text-[#0f766e]">
+        <h3 className="text-base font-semibold leading-snug tracking-tight text-gray-900 transition group-hover:text-[#0f766e]">
           {project.name}
         </h3>
-        <p className="mt-2 flex-1 text-[0.92rem] leading-relaxed text-gray-600">
+        <p className="mt-1.5 flex-1 text-[0.85rem] leading-relaxed text-gray-600">
           {project.desc}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
               key={tag.label}
-              className={`rounded border px-2 py-0.5 font-mono text-[0.66rem] font-medium ${tagClass[tag.variant]}`}
+              className={`rounded border px-1.5 py-0.5 font-mono text-[0.62rem] font-medium ${tagClass[tag.variant]}`}
             >
               {tag.label}
             </span>
           ))}
         </div>
 
-        {/* Completion bar — flat solid teal */}
+        {/* Completion bar — flat solid teal, compact */}
         {project.completion !== undefined && (
-          <div className="mt-5 space-y-1.5">
+          <div className="mt-3.5 space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[0.6rem] uppercase tracking-widest text-gray-400">
+              <span className="truncate font-mono text-[0.56rem] uppercase tracking-widest text-gray-400">
                 {project.status ?? "Completion"}
               </span>
-              <span className="font-mono text-[0.7rem] font-semibold tabular-nums text-[#0f766e]">
+              <span className="font-mono text-[0.66rem] font-semibold tabular-nums text-[#0f766e]">
                 {project.completion}%
               </span>
             </div>
@@ -109,19 +109,19 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-gray-200 pt-5">
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-gray-200 pt-3.5">
           {project.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 rounded-[10px] border px-3 py-2 font-mono text-[0.72rem] font-semibold uppercase tracking-wide transition ${linkClass[link.variant]}`}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[0.66rem] font-semibold uppercase tracking-wide transition ${linkClass[link.variant]}`}
             >
               {link.variant === "github" ? (
-                <Github className="h-3.5 w-3.5" strokeWidth={2} />
+                <Github className="h-3 w-3" strokeWidth={2} />
               ) : (
-                <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
+                <ExternalLink className="h-3 w-3" strokeWidth={2} />
               )}
               {link.label}
             </a>

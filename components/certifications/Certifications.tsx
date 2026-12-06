@@ -8,96 +8,57 @@ type Cert =
   | (typeof CERT_ROWS.row3)[number]
   | (typeof CERT_ROWS.badges)[number];
 
-function CertCard({ cert }: { cert: Cert }) {
-  const compact = "compact" in cert && cert.compact;
+const ALL_CERTS: Cert[] = [
+  ...CERT_ROWS.cloud,
+  ...CERT_ROWS.row2,
+  ...CERT_ROWS.row3,
+  ...CERT_ROWS.badges,
+];
+
+function CertItem({ cert }: { cert: Cert }) {
   const logoInvert = "logoInvert" in cert && cert.logoInvert;
-  const ring = "border-gray-200";
 
   return (
-    <article
-      className={`glass-panel flex h-full flex-col overflow-hidden rounded-2xl border ${ring} ${
-        compact ? "p-5 md:p-6" : "p-6 md:p-8"
-      }`}
-    >
-      <div
-        className={`flex gap-5 ${compact ? "flex-col sm:flex-row sm:items-center" : "flex-col sm:flex-row sm:items-start"}`}
-      >
-        <div
-          className={`relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white ${
-            compact ? "mx-auto h-24 w-24 sm:mx-0" : "h-28 w-28 md:h-32 md:w-32"
-          }`}
-        >
-          <Image
-            src={cert.logo}
-            alt={cert.alt}
-            fill
-            className={`object-contain p-2 ${logoInvert ? "brightness-75 contrast-125" : ""}`}
-            sizes={compact ? "96px" : "128px"}
-          />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="rounded border border-gray-200 bg-gray-100 px-2 py-0.5 font-mono text-[0.62rem] font-semibold uppercase tracking-wider text-gray-500">
-              {cert.badge}
-            </span>
-          </div>
-          <h3
-            className={`font-semibold leading-snug text-gray-900 ${
-              compact ? "text-base md:text-lg" : "text-lg md:text-xl"
-            }`}
-          >
-            {cert.name}
-          </h3>
-          <p className="mt-1 text-[0.85rem] text-gray-500">{cert.issuer}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {cert.skills.map((s) => (
-              <span
-                key={s}
-                className="rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 font-mono text-[0.66rem] text-gray-600"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
+    <div className="flex flex-col items-center text-center">
+      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white md:h-24 md:w-24">
+        <Image
+          src={cert.logo}
+          alt={cert.alt}
+          fill
+          className={`object-contain p-2 ${logoInvert ? "brightness-75 contrast-125" : ""}`}
+          sizes="96px"
+        />
       </div>
-    </article>
+      <h3 className="mt-3 text-[0.85rem] font-semibold leading-snug text-gray-900">
+        {cert.name}
+      </h3>
+      <p className="mt-0.5 text-[0.72rem] leading-snug text-gray-500">
+        {cert.issuer}
+      </p>
+    </div>
   );
 }
 
 export function Certifications() {
   return (
-    <div className="flex flex-col gap-10">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {CERT_ROWS.cloud.map((c) => (
-          <CertCard key={c.name} cert={c} />
-        ))}
-      </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {CERT_ROWS.row2.map((c) => (
-          <CertCard key={c.name} cert={c} />
-        ))}
-      </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {CERT_ROWS.row3.map((c) => (
-          <CertCard key={c.name} cert={c} />
-        ))}
-      </div>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {CERT_ROWS.badges.map((c) => (
-          <CertCard key={c.name} cert={c} />
+    <div className="glass-panel rounded-2xl border border-gray-200 p-6 md:p-8">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+        {ALL_CERTS.map((c) => (
+          <CertItem key={c.name} cert={c} />
         ))}
       </div>
 
-      <a
-        href="https://www.credly.com/users/abhishek-donekal/badges"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mx-auto inline-flex items-center gap-2 rounded-[10px] border border-gray-200 bg-gray-50 px-5 py-2.5 font-mono text-[0.78rem] font-semibold text-gray-700 transition hover:border-accent-violet/50 hover:text-gray-900"
-      >
-        <Award className="h-4 w-4 text-accent-violet" />
-        View all badges on Credly
-      </a>
+      <div className="mt-8 flex justify-center border-t border-gray-200 pt-6">
+        <a
+          href="https://www.credly.com/users/abhishek-donekal/badges"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-[10px] border border-gray-200 bg-gray-50 px-5 py-2.5 font-mono text-[0.78rem] font-semibold text-gray-700 transition hover:border-accent-violet/50 hover:text-gray-900"
+        >
+          <Award className="h-4 w-4 text-accent-violet" />
+          View all badges on Credly
+        </a>
+      </div>
     </div>
   );
 }
