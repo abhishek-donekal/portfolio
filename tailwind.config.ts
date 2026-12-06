@@ -1,5 +1,13 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Design tokens aligned with the AiLogix site (ailogix-website):
+ * ink-navy surfaces (#0b0d17 family), warm paper text, coral → amber
+ * gradient accent, teal secondary. The default `gray` scale is remapped
+ * to an "ink" scale so existing gray-* utilities resolve to dark-theme
+ * values (gray-200 = hairline border, gray-600 = body text, gray-900 =
+ * headline text).
+ */
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,39 +17,52 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnight: "#ffffff",
+        midnight: "#0b0d17",
         surface: {
-          DEFAULT: "#f9fafb",
-          2: "#f3f4f6",
+          DEFAULT: "#10131f",
+          2: "#151927",
+        },
+        gray: {
+          50: "#151927",
+          100: "#1a1f31",
+          200: "#242a3e",
+          300: "#363d58",
+          400: "#9497ac",
+          500: "#a9abc0",
+          600: "#b6b8c8",
+          700: "#cfd0da",
+          800: "#e6e4db",
+          900: "#f6f3ee",
+          950: "#ffffff",
         },
         accent: {
-          violet: "#8b5cf6",
-          violetMuted: "#7c3aed",
-          cyan: "#22d3ee",
-          cyanMuted: "#06b6d4",
-          emerald: "#34d399",
-          amber: "#fbbf24",
+          violet: "#ff7a59",
+          violetMuted: "#ff5f6d",
+          cyan: "#2dd4bf",
+          cyanMuted: "#25b3a2",
+          emerald: "#4ade80",
+          amber: "#ffb84c",
           rose: "#fb7185",
         },
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: [
           "var(--font-jetbrains)",
           "var(--font-geist-mono)",
           "ui-monospace",
           "monospace",
         ],
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        display: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        glass: "0 1px 3px 0 rgba(0,0,0,0.08), 0 1px 2px -1px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(0,0,0,0.06)",
-        glow:
-          "0 4px 24px -6px rgba(139,92,246,0.18), 0 2px 12px -4px rgba(34,211,238,0.1)",
+        glass:
+          "0 30px 80px -30px rgba(0,0,0,0.75), inset 0 1px 0 0 rgba(255,255,255,0.03)",
+        glow: "0 18px 50px -24px rgba(255,107,74,0.5)",
       },
       backgroundImage: {
         "spectral-mesh":
-          "radial-gradient(ellipse 80% 52% at 18% -8%, rgba(52,211,153,0.14), transparent 52%), radial-gradient(ellipse 55% 48% at 82% 8%, rgba(139,92,246,0.12), transparent 50%), radial-gradient(ellipse 50% 42% at 70% 88%, rgba(34,211,238,0.1), transparent 48%), radial-gradient(ellipse 45% 40% at 8% 75%, rgba(251,146,60,0.08), transparent 46%)",
+          "radial-gradient(ellipse 80% 52% at 18% -8%, rgba(255,107,74,0.13), transparent 52%), radial-gradient(ellipse 55% 48% at 82% 8%, rgba(255,184,76,0.09), transparent 50%), radial-gradient(ellipse 50% 42% at 70% 88%, rgba(45,212,191,0.09), transparent 48%), radial-gradient(ellipse 45% 40% at 8% 75%, rgba(255,95,109,0.07), transparent 46%)",
       },
       animation: {
         blink: "blink 1s step-end infinite",
