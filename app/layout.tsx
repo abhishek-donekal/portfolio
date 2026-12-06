@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { AsciiLog } from "@/components/providers/AsciiLog";
 import { SITE } from "@/lib/constants";
 
@@ -52,13 +51,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`custom-cursor ${inter.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
       <body className={`relative min-h-screen font-sans ${inter.className}`}>
         <AsciiLog />
-        <CustomCursor />
         <div className="relative z-[1] min-h-screen">{children}</div>
       </body>
     </html>

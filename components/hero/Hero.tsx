@@ -1,160 +1,146 @@
-"use client";
-
-import type { ReactNode } from "react";
-import { ArrowRight, Github, Linkedin, Mail, Mouse } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import {
-  CONTACT,
-  HERO_STATS,
-  HERO_INTRO,
-  HERO_ROLE_BADGE,
-  SITE,
-} from "@/lib/constants";
-import { HeroTechBg } from "./HeroTechBg";
-import { ProfileOrb } from "./ProfileOrb";
-import { StatCounters } from "./StatCounters";
-import { Typewriter } from "./Typewriter";
+import { CONTACT, SITE } from "@/lib/constants";
+import profileAvatar from "@/public/profile.png";
 
-const SOCIAL_RING: Record<
-  "github" | "linkedin" | "email",
-  string
-> = {
-  github: "hover:border-[#0f766e]/50 hover:text-[#0f766e]",
-  linkedin: "hover:border-[#0f766e]/50 hover:text-[#0f766e]",
-  email: "hover:border-[#0f766e]/50 hover:text-[#0f766e]",
-};
-
-function SocialChip({
-  href,
-  label,
-  children,
-  network,
-}: {
-  href: string;
-  label: string;
-  children: ReactNode;
-  network: keyof typeof SOCIAL_RING;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className={`flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-sm transition hover:shadow-md ${SOCIAL_RING[network]}`}
-    >
-      {children}
-    </a>
-  );
-}
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop";
 
 export function Hero() {
-  const first = SITE.name.split(" ")[0] ?? SITE.name;
-  const rest = SITE.name.split(" ").slice(1).join(" ");
-
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen overflow-hidden bg-midnight px-5 pb-28 pt-[4.5rem] md:px-10 md:pb-32 md:pt-[5.25rem]"
-    >
-      <div className="hero-backdrop pointer-events-none absolute inset-0 z-0" aria-hidden />
-      <HeroTechBg />
-
-      <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-transparent to-white/70"
-        aria-hidden
-      />
-
-      <div className="relative z-[10] mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
-        {/* Left column */}
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <span className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] shadow-sm md:text-[0.72rem]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f766e]" aria-hidden />
-            <span className="grad-text font-semibold">{HERO_ROLE_BADGE}</span>
-          </span>
-
-          <h1 className="font-bold tracking-tight text-gray-900">
-            <span className="block text-[clamp(1.35rem,4vw,1.85rem)] font-medium text-gray-500">
-              Hi, I&apos;m
-            </span>
-            <span className="mt-2 block text-[clamp(2.6rem,7.5vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.03em]">
-              <span className="grad-text">{first}</span>
-              {rest ? (
-                <>
-                  <br />
-                  <span className="text-gray-900">
-                    {rest}
-                  </span>
-                </>
-              ) : null}
-            </span>
-            <span className="mt-3 block font-mono text-[clamp(0.75rem,1.8vw,1rem)] font-normal tracking-[0.12em] text-gray-400">
-              aka{" "}
-              <span className="grad-text font-semibold">Duryo</span>
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-xl text-pretty text-[1rem] leading-relaxed text-gray-600 md:text-[1.1rem] lg:mx-0">
-            {HERO_INTRO}
+    <section id="hero" className="relative overflow-hidden bg-white">
+      <div className="mx-auto grid max-w-6xl gap-14 px-6 pb-24 pt-32 md:px-10 md:pt-36 lg:grid-cols-2 lg:items-center lg:gap-16">
+        {/* Copy */}
+        <div>
+          <p className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
+            <span className="h-[2px] w-10 bg-[#0f766e]" aria-hidden />
+            AI &amp; Data Engineering — Miami, FL
           </p>
 
-          <div className="mt-4 min-h-[1.5rem] font-mono text-[0.8rem] font-medium text-[#0f766e] md:text-[0.85rem]">
-            <Typewriter />
-          </div>
+          <h1 className="mt-6 text-[clamp(2.5rem,5.6vw,4.2rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-gray-900">
+            AI agents and data platforms, built to{" "}
+            <span className="text-[#0f766e]">production standard.</span>
+          </h1>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-gray-600 md:text-lg">
+            I help companies design, build, and ship intelligent systems —
+            AI agents, generative AI, and cloud data pipelines that operate
+            reliably at enterprise scale.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <MagneticButton
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-[0.625rem] bg-[#0f766e] px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#115e59]"
+              href="#hire"
+              className="inline-flex items-center gap-2 rounded-[0.625rem] bg-[#0f766e] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#115e59]"
             >
-              View projects
+              Start a project
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </MagneticButton>
             <MagneticButton
-              href="#hire"
-              className="rounded-[0.625rem] border border-gray-300 bg-white px-7 py-3 text-sm font-semibold text-gray-900 transition hover:border-[#0f766e] hover:text-[#0f766e]"
+              href="#projects"
+              className="rounded-[0.625rem] border border-gray-300 bg-white px-7 py-3.5 text-sm font-semibold text-gray-900 transition hover:border-[#0f766e] hover:text-[#0f766e]"
             >
-              Contact me
+              View projects
             </MagneticButton>
           </div>
 
-          <div className="mt-12 w-full max-w-lg lg:max-w-none">
-            <StatCounters stats={[...HERO_STATS]} />
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <SocialChip href={CONTACT.github} label="GitHub" network="github">
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a
+              href={CONTACT.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-sm transition hover:border-[#0f766e]/50 hover:text-[#0f766e] hover:shadow-md"
+            >
               <Github className="h-[18px] w-[18px]" strokeWidth={1.75} />
-            </SocialChip>
-            <SocialChip href={CONTACT.linkedin} label="LinkedIn" network="linkedin">
+            </a>
+            <a
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-sm transition hover:border-[#0f766e]/50 hover:text-[#0f766e] hover:shadow-md"
+            >
               <Linkedin className="h-[18px] w-[18px]" strokeWidth={1.75} />
-            </SocialChip>
-            <SocialChip href={CONTACT.gmailCompose} label="Email" network="email">
+            </a>
+            <a
+              href={CONTACT.gmailCompose}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Email"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-sm transition hover:border-[#0f766e]/50 hover:text-[#0f766e] hover:shadow-md"
+            >
               <Mail className="h-[18px] w-[18px]" strokeWidth={1.75} />
-            </SocialChip>
-          </div>
-
-          <p className="mt-8 font-mono text-[0.7rem] text-gray-500">
+            </a>
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0f766e] underline decoration-[#99f6e4] underline-offset-4 transition hover:text-[#115e59] hover:decoration-[#0f766e]/60"
+              className="ml-1 text-sm font-medium text-[#0f766e] underline decoration-[#99f6e4] underline-offset-4 transition hover:text-[#115e59] hover:decoration-[#0f766e]/60"
             >
               Download résumé (PDF)
             </a>
+          </div>
+
+          <p className="mt-10 border-t border-gray-200 pt-6 text-[0.85rem] leading-relaxed text-gray-500">
+            Currently at{" "}
+            <span className="font-semibold text-gray-700">
+              Carnival Cruise Line
+            </span>{" "}
+            · Previously{" "}
+            <span className="font-semibold text-gray-700">
+              Qualex Consulting Services
+            </span>{" "}
+            · Florida International University
           </p>
         </div>
 
-        {/* Right column — portrait */}
-        <div className="relative flex justify-center lg:justify-end lg:pr-4">
-          <ProfileOrb />
-        </div>
-      </div>
+        {/* Visual */}
+        <div className="relative mb-12 lg:mb-8">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 shadow-glass">
+            <Image
+              src={HERO_IMAGE}
+              alt="Professionals collaborating on a technology project"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className="object-cover"
+            />
+          </div>
 
-      <div className="pointer-events-none absolute bottom-8 left-1/2 z-[10] flex -translate-x-1/2 flex-col items-center gap-2 text-gray-400">
-        <Mouse className="h-8 w-8 opacity-70" strokeWidth={1.25} aria-hidden />
-        <span className="text-[0.65rem] uppercase tracking-[0.22em]">Scroll</span>
+          {/* Profile card */}
+          <div className="absolute -bottom-10 left-5 flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 pr-6 shadow-glass md:left-8">
+            <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-gray-200">
+              <Image
+                src={profileAvatar}
+                alt={`${SITE.name} — AI Agents Implementation Engineer`}
+                fill
+                sizes="56px"
+                className="object-cover object-center"
+              />
+            </span>
+            <span>
+              <span className="block text-[0.95rem] font-bold leading-tight text-gray-900">
+                {SITE.name}
+              </span>
+              <span className="mt-0.5 block text-[0.78rem] leading-tight text-gray-500">
+                AI Agents Implementation Engineer
+              </span>
+              <span className="mt-1.5 flex items-center gap-2 text-[0.72rem] font-medium text-gray-500">
+                <MapPin className="h-3.5 w-3.5 text-[#0f766e]" strokeWidth={2} />
+                Miami, FL
+                <span className="inline-flex items-center gap-1.5 text-emerald-700">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  </span>
+                  Open to work
+                </span>
+              </span>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
