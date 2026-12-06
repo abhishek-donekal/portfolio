@@ -41,6 +41,67 @@ body {
   }
 }
 
+/* ---------- Slide deck (trailer-style presentation) ---------- */
+
+/* Slim scrollbar inside a slide, so long slides still read as slides */
+.deck-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #99f6e4 transparent;
+}
+.deck-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.deck-scroll::-webkit-scrollbar-thumb {
+  background: #99f6e4;
+  border-radius: 999px;
+}
+.deck-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Blocks inside the active slide rise in, staggered like a presentation */
+@keyframes deck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.deck-slide-active .deck-stagger > * {
+  animation: deck-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.deck-slide-active .deck-stagger > *:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.deck-slide-active .deck-stagger > *:nth-child(3) {
+  animation-delay: 0.18s;
+}
+.deck-slide-active .deck-stagger > *:nth-child(4) {
+  animation-delay: 0.27s;
+}
+.deck-slide-active .deck-stagger > *:nth-child(5) {
+  animation-delay: 0.36s;
+}
+.deck-slide-active .deck-stagger > *:nth-child(n + 6) {
+  animation-delay: 0.45s;
+}
+
+/* Autoplay progress: fills the current slide's segment over the slide timer */
+@keyframes deck-progress {
+  from {
+    width: var(--from, 0%);
+  }
+  to {
+    width: var(--to, 100%);
+  }
+}
+.deck-progress-bar {
+  animation: deck-progress 7s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
