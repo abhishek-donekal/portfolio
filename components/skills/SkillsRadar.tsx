@@ -42,25 +42,60 @@ export function SkillsRadar() {
   );
 }
 
-const TOOL_RING = [
-  "hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:text-[#115e59]",
-  "hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:text-[#115e59]",
-  "hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:text-[#115e59]",
-  "hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:text-[#115e59]",
-  "hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:text-[#115e59]",
+const TOOL_GROUPS: { label: string; tools: string[] }[] = [
+  { label: "Languages", tools: ["Python", "JavaScript"] },
+  { label: "AI / ML", tools: ["TensorFlow", "Ollama", "LangChain"] },
+  {
+    label: "Cloud & DevOps",
+    tools: ["AWS", "Docker", "Cloudflare", "Linux", "nginx"],
+  },
+  { label: "Data", tools: ["Databricks", "SQL"] },
+  { label: "Web & Backend", tools: ["Flask", "Django"] },
+  { label: "Automation & Tools", tools: ["n8n", "Git"] },
 ];
 
+const chipClass =
+  "rounded-md border border-gray-300 bg-white px-3 py-1.5 font-mono text-[0.72rem] font-medium text-gray-600 transition hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:text-[#115e59]";
+
 export function ToolsStrip() {
+  const grouped = new Set(TOOL_GROUPS.flatMap((g) => g.tools));
+  const ungrouped = TOOLS.filter((t) => !grouped.has(t));
+
   return (
-    <div className="mt-10 flex flex-wrap justify-center gap-2 md:gap-2.5">
-      {TOOLS.map((t, i) => (
-        <span
-          key={t}
-          className={`rounded-md border border-gray-300 bg-white px-3 py-1.5 font-mono text-[0.72rem] font-medium text-gray-600 transition ${TOOL_RING[i % TOOL_RING.length]}`}
-        >
-          {t}
-        </span>
-      ))}
+    <div className="mx-auto mt-8 w-full max-w-4xl rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
+      <div className="flex flex-col gap-4">
+        {TOOL_GROUPS.map((group) => (
+          <div
+            key={group.label}
+            className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4"
+          >
+            <span className="w-36 shrink-0 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
+              {group.label}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {group.tools.map((t) => (
+                <span key={t} className={chipClass}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+        {ungrouped.length > 0 && (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <span className="w-36 shrink-0 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
+              More
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {ungrouped.map((t) => (
+                <span key={t} className={chipClass}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

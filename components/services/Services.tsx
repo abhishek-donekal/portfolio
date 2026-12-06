@@ -41,11 +41,14 @@ const icons: Record<string, React.ComponentType<{ className?: string; strokeWidt
 
 export function Services() {
   return (
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col gap-8">
       {SERVICE_CATEGORIES.map((cat) => (
-        <div key={cat.key}>
+        <section
+          key={cat.key}
+          className="rounded-2xl border border-gray-200 bg-white p-5 shadow-glass md:p-6"
+        >
           {/* Category header */}
-          <div className="mb-7 flex items-center gap-3">
+          <div className="mb-5 flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-[#0f766e]" />
             <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-3.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#115e59]">
               {cat.label}
@@ -53,29 +56,28 @@ export function Services() {
             <div className="h-px flex-1 bg-gray-200" />
           </div>
 
-          {/* Service cards */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Compact service rows */}
+          <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
             {cat.items.map((s) => {
               const Icon = icons[s.icon] ?? Bot;
               return (
-                <article
-                  key={s.name}
-                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-glass transition hover:border-[#0f766e]/40"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
-                    <Icon className="h-6 w-6" strokeWidth={1.6} />
+                <div key={s.name} className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f0fdfa] text-[#0f766e]">
+                    <Icon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
-                  <h3 className="mt-4 text-[1rem] font-semibold leading-snug text-gray-900">
-                    {s.name}
-                  </h3>
-                  <p className="mt-2 text-[0.88rem] leading-relaxed text-gray-600">
-                    {s.desc}
-                  </p>
-                </article>
+                  <div className="min-w-0">
+                    <h3 className="text-[0.92rem] font-semibold leading-snug text-gray-900">
+                      {s.name}
+                    </h3>
+                    <p className="mt-0.5 text-[0.82rem] leading-relaxed text-gray-600">
+                      {s.desc}
+                    </p>
+                  </div>
+                </div>
               );
             })}
           </div>
-        </div>
+        </section>
       ))}
     </div>
   );

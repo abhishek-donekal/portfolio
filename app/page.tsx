@@ -20,6 +20,9 @@ import { Footer } from "@/components/footer/Footer";
 const SECTION =
   "scroll-mt-[72px] px-6 py-20 md:px-10 md:py-24";
 
+const SECTION_TIGHT =
+  "scroll-mt-[72px] px-6 py-14 md:px-10 md:py-16";
+
 export default function Home() {
   return (
     <>
@@ -52,7 +55,7 @@ export default function Home() {
           </div>
         </SectionShell>
 
-        <SectionShell id="services" className={SECTION}>
+        <SectionShell id="services" className={SECTION_TIGHT}>
           <div className="mx-auto max-w-6xl">
             <SectionTitle
               eyebrow="Our services"
@@ -76,7 +79,7 @@ export default function Home() {
           </div>
         </SectionShell>
 
-        <SectionShell id="skills" className={`${SECTION} bg-gray-50`}>
+        <SectionShell id="skills" className={`${SECTION_TIGHT} bg-gray-50`}>
           <div className="mx-auto max-w-6xl">
             <SectionTitle
               eyebrow="Skills & tools"
@@ -88,8 +91,8 @@ export default function Home() {
           </div>
         </SectionShell>
 
-        <SectionShell id="projects" className={SECTION}>
-          <div className="mx-auto max-w-6xl">
+        <SectionShell id="projects" className={SECTION_TIGHT}>
+          <div className="mx-auto max-w-7xl">
             <SectionTitle
               eyebrow="Selected work"
               title="Projects delivered, products live"
@@ -110,7 +113,7 @@ export default function Home() {
           </div>
         </SectionShell>
 
-        <SectionShell id="certifications" className={SECTION}>
+        <SectionShell id="certifications" className={SECTION_TIGHT}>
           <div className="mx-auto max-w-6xl">
             <SectionTitle
               eyebrow="Certifications"
