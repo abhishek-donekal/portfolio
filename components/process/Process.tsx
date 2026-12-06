@@ -1,8 +1,4 @@
-import Image from "next/image";
 import { ArrowRight, Code2, Compass, Search, TrendingUp } from "lucide-react";
-
-const PROCESS_IMAGE =
-  "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop";
 
 const STEPS = [
   {
@@ -34,36 +30,27 @@ const STEPS = [
 export function Process() {
   return (
     <div>
-      <div className="relative mb-12 aspect-[16/6] w-full overflow-hidden rounded-2xl border border-gray-200 shadow-glass">
-        <Image
-          src={PROCESS_IMAGE}
-          alt="Planning and strategy documents on a desk"
-          fill
-          sizes="(max-width: 1152px) 100vw, 1152px"
-          className="object-cover"
-        />
-      </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         {STEPS.map((step, i) => {
           const Icon = step.icon;
           return (
             <article
               key={step.num}
-              className="relative rounded-2xl border border-gray-200 bg-white p-7 shadow-glass"
+              className="relative rounded-2xl border border-gray-200 bg-white p-4 shadow-glass md:p-5"
             >
               <div className="flex items-start justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
-                  <Icon className="h-6 w-6" strokeWidth={1.6} />
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
+                  <Icon className="h-5 w-5" strokeWidth={1.6} />
                 </span>
-                <span className="text-[1.7rem] font-extrabold leading-none text-gray-200">
+                <span className="text-[1.35rem] font-extrabold leading-none text-gray-200">
                   {step.num}
                 </span>
               </div>
-              <h3 className="mt-5 text-[1.05rem] font-semibold text-gray-900">
+              <h3 className="mt-3 text-[0.98rem] font-semibold text-gray-900">
                 {step.title}
               </h3>
-              <p className="mt-2 text-[0.9rem] leading-relaxed text-gray-600">
+              <p className="mt-1.5 hidden text-[0.84rem] leading-relaxed text-gray-600 sm:block">
                 {step.desc}
               </p>
               {i < STEPS.length - 1 ? (

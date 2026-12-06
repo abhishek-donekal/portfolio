@@ -82,3 +82,43 @@ export function Services() {
     </div>
   );
 }
+
+/**
+ * Deck version of the services slide: one compact panel per category with
+ * service names only (no descriptions), so all four categories fit a
+ * single viewport alongside the slide heading.
+ */
+export function ServicesCompact() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {SERVICE_CATEGORIES.map((cat) => (
+        <section
+          key={cat.key}
+          className="rounded-2xl border border-gray-200 bg-white p-4 shadow-glass md:p-5"
+        >
+          <div className="mb-3.5 flex items-center gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#0f766e]" />
+            <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-[#115e59]">
+              {cat.label}
+            </span>
+          </div>
+          <ul className="flex flex-col gap-2.5">
+            {cat.items.map((s) => {
+              const Icon = icons[s.icon] ?? Bot;
+              return (
+                <li key={s.name} className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#f0fdfa] text-[#0f766e]">
+                    <Icon className="h-4 w-4" strokeWidth={1.6} />
+                  </span>
+                  <span className="text-[0.84rem] font-medium leading-snug text-gray-800">
+                    {s.name}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}

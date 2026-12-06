@@ -9,7 +9,7 @@ const CTA_IMAGE =
 export function Hire() {
   return (
     <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-glass lg:grid-cols-2">
-      <div className="relative min-h-[260px]">
+      <div className="relative hidden min-h-[200px] lg:block">
         <Image
           src={CTA_IMAGE}
           alt="The Miami skyline"
@@ -19,20 +19,20 @@ export function Hire() {
         />
       </div>
 
-      <div className="flex flex-col justify-center p-8 md:p-12">
+      <div className="flex flex-col justify-center p-6 md:p-9">
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#0f766e]">
           Available for projects &amp; roles
         </p>
-        <h3 className="mt-4 text-[clamp(1.7rem,3.4vw,2.4rem)] font-bold leading-[1.15] tracking-[-0.02em] text-gray-900">
+        <h3 className="mt-3 text-[clamp(1.55rem,3vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.02em] text-gray-900">
           Need a solution? Let&apos;s talk.
         </h3>
-        <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-gray-600">
+        <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-gray-600">
           Need an AI engineer, a data platform, or a custom agent system?
           I offer end-to-end services from architecture to deployment —
           remote, hybrid, or on-site in Miami.
         </p>
 
-        <div className="mt-6 flex flex-col gap-2 text-[0.92rem] text-gray-600">
+        <div className="mt-5 flex flex-col gap-2 text-[0.92rem] text-gray-600">
           <a
             href={`tel:${CONTACT.phoneTel}`}
             className="inline-flex items-center gap-2.5 font-medium transition hover:text-[#0f766e]"
@@ -51,7 +51,7 @@ export function Hire() {
           </a>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <MagneticButton
             href={CONTACT.gmailCompose}
             target="_blank"

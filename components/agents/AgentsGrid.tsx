@@ -25,15 +25,15 @@ export function AgentsGrid() {
         return (
           <article
             key={a.title}
-            className="group bg-white p-8 transition-colors hover:bg-gray-50"
+            className="group bg-white p-4 transition-colors hover:bg-gray-50 md:p-5"
           >
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
-              <Icon className="h-6 w-6" strokeWidth={1.6} />
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e]">
+              <Icon className="h-5 w-5" strokeWidth={1.6} />
             </div>
-            <h3 className="mb-2 text-[1.05rem] font-semibold text-gray-900">
+            <h3 className="mb-1.5 text-[0.98rem] font-semibold text-gray-900">
               {a.title}
             </h3>
-            <p className="mb-5 text-[0.9rem] leading-relaxed text-gray-600">
+            <p className="mb-3 line-clamp-3 text-[0.84rem] leading-relaxed text-gray-600">
               {a.desc}
             </p>
             <div className="flex flex-wrap gap-2">

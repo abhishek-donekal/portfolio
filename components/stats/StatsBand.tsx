@@ -54,12 +54,12 @@ function StatCell({
   }, [target]);
 
   return (
-    <div ref={cellRef} className="px-6 py-10 text-center md:py-12">
-      <div className="text-[2.6rem] font-extrabold leading-none tracking-tight text-[#0f766e] md:text-5xl">
+    <div ref={cellRef} className="px-4 py-5 text-center md:py-6">
+      <div className="text-[1.9rem] font-extrabold leading-none tracking-tight text-[#0f766e] md:text-4xl">
         {v}
         {v >= target ? suffix : ""}
       </div>
-      <div className="mt-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gray-500">
+      <div className="mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-gray-500">
         {label}
       </div>
     </div>

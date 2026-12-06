@@ -198,11 +198,11 @@ export function LiveAgentTerminal() {
   return (
     <section
       id="agent-demo"
-      className="scroll-mt-[72px] px-6 pb-24 pt-12 md:px-10"
+      className="px-0 pb-0 pt-5"
       aria-labelledby={titleId}
     >
       <div className="mx-auto max-w-3xl">
-        <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-accent-violet">
               <Bot className="h-5 w-5" strokeWidth={1.5} />
@@ -243,7 +243,7 @@ export function LiveAgentTerminal() {
 
           <div
             ref={scrollRef}
-            className="glass-inner max-h-[min(380px,55vh)] space-y-2 overflow-y-auto overflow-x-auto p-5 font-mono text-[0.78rem] leading-relaxed text-gray-600"
+            className="glass-inner h-[148px] space-y-2 overflow-hidden p-4 font-mono text-[0.76rem] leading-relaxed text-gray-600 md:h-[168px]"
           >
             {lines.map((l) => (
               <div
@@ -270,7 +270,7 @@ export function LiveAgentTerminal() {
 
           <form
             onSubmit={onSubmit}
-            className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:items-center"
+            className="flex flex-col gap-3 border-t border-gray-200 p-3 sm:flex-row sm:items-center"
           >
             <label className="sr-only" htmlFor="agent-input">
               Prompt
